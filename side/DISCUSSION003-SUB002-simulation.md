@@ -1,6 +1,6 @@
 # DISCUSSION003-SUB002　PO に操作可能な仕様を見せる必要はあるか
 
-[子論点一覧](README.md) ・ 親論点　[DISCUSSION003 設計書を作るコード](../main/DISCUSSION003-views.md)
+[子論点一覧](README.md) ・ 親論点　[DISCUSSION003 関心と表示内容](../main/DISCUSSION003-views.md)
 
 PO の確認方法は生成結果または開発者からの報告でよいというのが本人の方針。最初からシミュレーターを必要条件にしない。
 

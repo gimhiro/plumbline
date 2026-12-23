@@ -1,6 +1,6 @@
 # DISCUSSION003-SUB001　コードコメントはどこまで不要になるか
 
-[子論点一覧](README.md) ・ 親論点　[DISCUSSION003 設計書を作るコード](../main/DISCUSSION003-views.md) ・ 関連　[DISCUSSION001 意思と正本](../main/DISCUSSION001-intent.md)
+[子論点一覧](README.md) ・ 親論点　[DISCUSSION003 関心と表示内容](../main/DISCUSSION003-views.md) ・ 関連　[DISCUSSION001 意思と原始情報](../main/DISCUSSION001-intent.md)
 
 「タイムアウト後も自動再試行しない。外部側の処理が完了している可能性がある」という注記には、外部仕様、二重処理の防止、実装上の制約の三つが含まれる。今は置き場所がなく、コードの横に残っている可能性がある。
 

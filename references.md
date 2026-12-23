@@ -2,7 +2,12 @@
 
 [概要](README.md) ・ [SysML v2 の検討](main/DISCUSSION002-sysml.md) ・ [サブ議論](side/README.md)
 
-v0.1〜v0.3 で参照した資料を、検証したい問い別に整理した。初読は **1 の §7.26 → 3 の Reflexion Models → 4 の Cedar** の順が近い。標準で定義されている内容、実装例、経験報告、研究結果を区別する。リンク先の配布物は更新されるため、検証時には使用版を記録する。
+[概念設計](concept/README.md) の背景と、実現可能性を検証する資料を分けて整理した。標準で定義されている内容、実装例、経験報告、研究結果を区別する。リンク先の配布物は更新されるため、検証時には使用版を記録する。
+
+## 概念設計に関する資料
+
+- [IPA ユーザのための要件定義ガイド 第2版](https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/youkenteigi20190912.html) — [業務フローと例外](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=399) と [個々の業務処理の詳細](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=406) を区別する参考。範囲、抽出条件、詳細度を考える。
+- [ISO/IEC/IEEE 42010:2022 公開概要](https://www.iso.org/standard/74393.html) — アーキテクチャ記述、ビューポイントと、記述に用いる手法・ツールの関係を考える。Plumbline の標準構成は検討案であり、規格への適合を主張しない。
 
 ## 1　SysML v2 を発展させる範囲（DISCUSSION002・DISCUSSION003）
 

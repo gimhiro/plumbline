@@ -1,6 +1,6 @@
-# MAIN001　何を一度だけ決めるか
+# DISCUSSION001　何を一度だけ決めるか
 
-[レビュー票](../REVIEW.md) ・ [次の議論](MAIN002-sysml.md)
+[レビュー票](../REVIEW.md) ・ [次の議論](DISCUSSION002-sysml.md)
 
 ## 本人の方針
 
@@ -33,3 +33,9 @@
 AI は候補を作り、合意済みの範囲内で実装を変更できる。実装の発見によって決定済みの意思を上書きしない。具体例が誤っている場合は上位条件、入力値、生成ロジックのどれが誤っているかを先に調べる。
 
 **レビューの分岐**　「部分返金を選んだ」を PO の条件として残す案と、複数の振る舞いを許容して実装に委ねる案を、[例](../examples/refund.md) で比較する。許容範囲が異なる場合、生成する説明にも「必須」「現在の選択」の区別が要る。
+
+## この議論から掘り下げる
+
+- 子論点　[DISCUSSION001-SUB001 意思の粒度と Skill](../side/DISCUSSION001-SUB001-intent-skill.md)
+- 子論点　[DISCUSSION001-SUB002 AI の判断と権限](../side/DISCUSSION001-SUB002-agent.md)
+- 関連論点　[DISCUSSION003-SUB001 コードコメント](../side/DISCUSSION003-SUB001-comments.md)

@@ -1,6 +1,6 @@
-# SUB004　開発者の理解が追い付かない問題
+# DISCUSSION005-SUB001　開発者の理解が追い付かない問題
 
-[一覧](README.md) ・ [MAIN005](../main/MAIN005-roadmap.md)
+[子論点一覧](README.md) ・ 親論点　[DISCUSSION005 実装計画と評価](../main/DISCUSSION005-roadmap.md) ・ 関連　[DISCUSSION003 設計書を作るコード](../main/DISCUSSION003-views.md)
 
 設計書が最新でも、開発者が今の動作を説明できる保証はない。認証に詳しい人と、今だけ払い戻しの可否を確認したい人では、必要な情報が異なる。
 

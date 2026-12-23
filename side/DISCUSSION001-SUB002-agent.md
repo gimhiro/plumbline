@@ -1,6 +1,6 @@
-# SUB005　AI がより良い設計を見つけたとき
+# DISCUSSION001-SUB002　AI がより良い設計を見つけたとき
 
-[一覧](README.md) ・ [MAIN001](../main/MAIN001-intent.md)
+[子論点一覧](README.md) ・ 親論点　[DISCUSSION001 意思と正本](../main/DISCUSSION001-intent.md) ・ 関連　[DISCUSSION004 整合性の検証](../main/DISCUSSION004-evidence.md)
 
 AI が実装とテストを同時に変えると、両方が同じ誤解に合わせて更新される可能性がある。特に、技術的に有利な変更が業務制約に影響する場合の判断を分けたい。
 

@@ -1,6 +1,6 @@
-# SUB006　グラフの完全性と運用
+# DISCUSSION004-SUB001　グラフの完全性と運用
 
-[一覧](README.md) ・ [MAIN004](../main/MAIN004-evidence.md)
+[子論点一覧](README.md) ・ 親論点　[DISCUSSION004 整合性の検証](../main/DISCUSSION004-evidence.md) ・ 関連　[DISCUSSION002 SysML v2 の採用範囲](../main/DISCUSSION002-sysml.md)
 
 ソース上の参照、実行時の呼び出し、要求への対応、AI の推測は性質が異なる。例えば払い戻しの HTTP 経路は見えても、非同期の再実行や設定による迂回が見えないことがある。
 

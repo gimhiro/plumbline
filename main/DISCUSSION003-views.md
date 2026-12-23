@@ -1,6 +1,6 @@
-# MAIN003　設計書を作るコード
+# DISCUSSION003　設計書を作るコード
 
-[レビュー票](../REVIEW.md) ・ [出力例](../examples/refund.md) ・ [次の議論](MAIN004-evidence.md)
+[レビュー票](../REVIEW.md) ・ [出力例](../examples/refund.md) ・ [次の議論](DISCUSSION004-evidence.md)
 
 ## 本人の方針
 
@@ -41,3 +41,9 @@ view RefundAccounting(snapshot, audience, depth)
 「返金に関連する全 API」を既存の関連から取り出せるなら定義だけを追加する。「返金理由別の件数」が欲しくても理由を記録していなければ、情報不足を返す。実装への記録追加と、業務上どの理由を区別するかという人の判断を分けて扱う。
 
 **仮の合格条件**　既存の会計・API・検証情報を使い、後から「会計に影響する API 一覧」を追加しても、既存モデルや業務条件の追記が 0 件で済む。
+
+## この議論から掘り下げる
+
+- 子論点　[DISCUSSION003-SUB001 コードコメント](../side/DISCUSSION003-SUB001-comments.md)
+- 子論点　[DISCUSSION003-SUB002 業務シミュレーション](../side/DISCUSSION003-SUB002-simulation.md)
+- 関連論点　[DISCUSSION005-SUB001 開発者の理解](../side/DISCUSSION005-SUB001-understanding.md)

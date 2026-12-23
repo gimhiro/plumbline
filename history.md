@@ -19,27 +19,31 @@ AI の実装速度が上がるほど、設計書の追記、コードとの照�
 
 初期に比較したのは、文書中心、グラフ、形式仕様、実行可能なシミュレーション、差分管理の5案。現時点の軸はグラフ・形式仕様・差分管理の組み合わせ。v0.3 ではその実現方法として SysML v2 を検討する。独自 DSL の開発は決まっていない。
 
+## 論点 ID の整理
+
+最初の GitHub 版では主議論とサブ議論を別々に採番したため、子だけを見ても論点であることや所属が分かりにくかった。現在は [親論点と子論点の対応](side/README.md) から双方をたどれる。下表の TOPIC は初期の質問を振り返るための固定番号で、現行の論点は DISCUSSION から始まる。
+
 ## 旧論点から探す
 
 | 旧論点 ID | 論点 | 続き |
 |---|---|---|
-| TOPIC001 | 設計書の目的と最上位 | [MAIN001](main/MAIN001-intent.md)・[MAIN003](main/MAIN003-views.md) |
-| TOPIC002 | SSOT | [MAIN001](main/MAIN001-intent.md) |
-| TOPIC003 | 保存と生成 | [MAIN003](main/MAIN003-views.md) |
-| TOPIC004 | AI の変更権限 | [MAIN001](main/MAIN001-intent.md)・[SUB005](side/SUB005-agent.md) |
-| TOPIC005 | 自然言語の排除 | [SUB002](side/SUB002-formal.md) |
-| TOPIC006 | PO の確認 | [MAIN003](main/MAIN003-views.md) |
-| TOPIC007 | 開発者の理解 | [SUB004](side/SUB004-understanding.md) |
-| TOPIC008 | 理解の遅れ | [SUB004](side/SUB004-understanding.md) |
-| TOPIC009 | コードからの逆生成 | [MAIN004](main/MAIN004-evidence.md) |
-| TOPIC010 | 独自言語 | [MAIN002](main/MAIN002-sysml.md) |
-| TOPIC011 | AI の改善案 | [SUB005](side/SUB005-agent.md) |
-| TOPIC012 | 品質評価 | [MAIN005](main/MAIN005-roadmap.md) |
-| TOPIC013 | 生成コードの表現力 | [MAIN003](main/MAIN003-views.md) |
-| TOPIC014 | 原始情報と導出情報 | [MAIN001](main/MAIN001-intent.md) |
-| TOPIC015 | 意思の粒度 | [SUB001](side/SUB001-intent-skill.md) |
-| TOPIC016 | 意思を整理する Skill | [SUB001](side/SUB001-intent-skill.md) |
-| TOPIC017 | 完全形式化の限界 | [SUB002](side/SUB002-formal.md) |
-| TOPIC018 | コメントの役割 | [SUB003](side/SUB003-comments.md) |
-| TOPIC019 | 設計書そのものの検証 | [MAIN004](main/MAIN004-evidence.md) |
-| TOPIC020 | グラフの完全性・再構築 | [MAIN004](main/MAIN004-evidence.md)・[SUB006](side/SUB006-graph.md) |
+| TOPIC001 | 設計書の目的と最上位 | [DISCUSSION001](main/DISCUSSION001-intent.md)・[DISCUSSION003](main/DISCUSSION003-views.md) |
+| TOPIC002 | SSOT | [DISCUSSION001](main/DISCUSSION001-intent.md) |
+| TOPIC003 | 保存と生成 | [DISCUSSION003](main/DISCUSSION003-views.md) |
+| TOPIC004 | AI の変更権限 | [DISCUSSION001](main/DISCUSSION001-intent.md)・[DISCUSSION001-SUB002](side/DISCUSSION001-SUB002-agent.md) |
+| TOPIC005 | 自然言語の排除 | [DISCUSSION002-SUB001](side/DISCUSSION002-SUB001-formal.md) |
+| TOPIC006 | PO の確認 | [DISCUSSION003](main/DISCUSSION003-views.md) |
+| TOPIC007 | 開発者の理解 | [DISCUSSION005-SUB001](side/DISCUSSION005-SUB001-understanding.md) |
+| TOPIC008 | 理解の遅れ | [DISCUSSION005-SUB001](side/DISCUSSION005-SUB001-understanding.md) |
+| TOPIC009 | コードからの逆生成 | [DISCUSSION004](main/DISCUSSION004-evidence.md) |
+| TOPIC010 | 独自言語 | [DISCUSSION002](main/DISCUSSION002-sysml.md) |
+| TOPIC011 | AI の改善案 | [DISCUSSION001-SUB002](side/DISCUSSION001-SUB002-agent.md) |
+| TOPIC012 | 品質評価 | [DISCUSSION005](main/DISCUSSION005-roadmap.md) |
+| TOPIC013 | 生成コードの表現力 | [DISCUSSION003](main/DISCUSSION003-views.md) |
+| TOPIC014 | 原始情報と導出情報 | [DISCUSSION001](main/DISCUSSION001-intent.md) |
+| TOPIC015 | 意思の粒度 | [DISCUSSION001-SUB001](side/DISCUSSION001-SUB001-intent-skill.md) |
+| TOPIC016 | 意思を整理する Skill | [DISCUSSION001-SUB001](side/DISCUSSION001-SUB001-intent-skill.md) |
+| TOPIC017 | 完全形式化の限界 | [DISCUSSION002-SUB001](side/DISCUSSION002-SUB001-formal.md) |
+| TOPIC018 | コメントの役割 | [DISCUSSION003-SUB001](side/DISCUSSION003-SUB001-comments.md) |
+| TOPIC019 | 設計書そのものの検証 | [DISCUSSION004](main/DISCUSSION004-evidence.md) |
+| TOPIC020 | グラフの完全性・再構築 | [DISCUSSION004](main/DISCUSSION004-evidence.md)・[DISCUSSION004-SUB001](side/DISCUSSION004-SUB001-graph.md) |

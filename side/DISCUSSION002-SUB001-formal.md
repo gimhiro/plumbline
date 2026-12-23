@@ -1,6 +1,6 @@
-# SUB002　自然言語の排除と証明範囲
+# DISCUSSION002-SUB001　自然言語の排除と証明範囲
 
-[一覧](README.md) ・ [MAIN002](../main/MAIN002-sysml.md)
+[子論点一覧](README.md) ・ 親論点　[DISCUSSION002 SysML v2 の採用範囲](../main/DISCUSSION002-sysml.md)
 
 本人の目標は、内部の意味を形式表現に置き、人間との入出力に自然言語を使うこと。形式化、テスト、数学的な証明はそれぞれ別の作業になる。
 

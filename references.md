@@ -9,6 +9,11 @@
 - [IPA ユーザのための要件定義ガイド 第2版](https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/youkenteigi20190912.html) — [業務フローと例外](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=399) と [個々の業務処理の詳細](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=406) を区別する参考。範囲、抽出条件、詳細度を考える。
 - [ISO/IEC/IEEE 42010:2022 公開概要](https://www.iso.org/standard/74393.html) — アーキテクチャ記述、ビューポイントと、記述に用いる手法・ツールの関係を考える。Plumbline の標準構成は検討案であり、規格への適合を主張しない。
 
+### 共通内部表現の十分性と正規化
+
+- [Nash, Segoufin, Vianu (2010) — Views and Queries: Determinacy and Rewriting](https://dbucsd.github.io/paperpdfs/2010_3.pdf) — 与えられた情報から問い合わせの答えが一意に定まるかと、その答えを特定の言語で計算できるかを分ける。[情報を外して差が消えるかを考える方法](main/DISCUSSION001-intent.md)の参考。論文のデータベースビューと Plumbline のロール別ビューは対象が異なる。
+- [Clifton — Normalization](https://www.cs.purdue.edu/homes/clifton/cs348/Normalization.pdf) — 冗長な更新、情報を失わない分解、依存関係の保存を検討する資料。要求と観測の独立性や意思決定の由来を何で識別するかは Plumbline 側の課題。
+
 ### 試作と事前設計（DISCUSSION006）
 
 - [GOV.UK Service Manual — Making prototypes](https://www.gov.uk/service-manual/design/making-prototypes) — 早期に複数案を試す目的と、本番での利用を判断する条件を分けて考える。

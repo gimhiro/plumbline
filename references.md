@@ -14,6 +14,14 @@
 - [GOV.UK Service Manual — Making prototypes](https://www.gov.uk/service-manual/design/making-prototypes) — 早期に複数案を試す目的と、本番での利用を判断する条件を分けて考える。
 - [NASA Systems Engineering Handbook, §6.3 Interface Management](https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf#page=145) — 複数の担当にまたがる境界で何を共有し、どう変更を扱うかを考える。これらの資料から Plumbline の事前設計の粒度が一意に決まるわけではない。
 
+### 第一プロト前の探索と段階的な検証
+
+- [Calgary–Cambridge Guide to the Medical Interview](https://cumming.ucalgary.ca/sites/default/files/teams/6/learners%20in%20difficulty/Resources%20for%20PD/The%20Calgary-Cambridge%20Guide%20to%20the%20Medical%20Interview.pdf) — 自由な語りから具体的な確認に移り、聞き手の解釈を訂正してもらう流れを参照。ソフトウェア要求の聞き取りへの適用は仮説。
+- [Rapidly Exploring Application Design Through Speed Dating](https://minlee.net/materials/Publication/2007-Ubicomp-speed_dating.pdf) — 複数の場面を比較し、体験を通じて必要性を探る手法。スワイプ一回で要求を確定できるという根拠にはならない。
+- [Preference-based Search using Example-Critiquing with Suggestions](https://arxiv.org/abs/1110.0026) — 例への批評から、まだ表明されていない選好を探る。案の選好と仕様の合意を区別する参考。
+- [Four Dark Corners of Requirements Engineering](https://www.pamelazave.com/4dc.pdf) — 仕様と、それが成立する業務・環境の前提を合わせて要求の充足を考える。
+- [Validation Obligations](https://arxiv.org/abs/2102.06037) — モデルを具体化する各段階で、形式的な検証と、関係者が求めるものに合うかの確認を組み合わせる提案。Plumbline での実証はこれから行う。
+
 ## 1　SysML v2 を発展させる範囲（DISCUSSION002・DISCUSSION003）
 
 | 資料 | 参照する箇所と目的 |

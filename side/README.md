@@ -29,4 +29,8 @@
 
 ### [DISCUSSION005 実装計画と評価](../main/DISCUSSION005-roadmap.md)
 
-- [DISCUSSION005-SUB001 開発者の理解](DISCUSSION005-SUB001-understanding.md) — 設計書があっても説明に時間がかかるときに再開。 関連　[DISCUSSION003 関心と表示内容](../main/DISCUSSION003-views.md)
+- [DISCUSSION005-SUB001 開発者の理解](DISCUSSION005-SUB001-understanding.md) — 全体像と重要な差分の把握、役割別の理解要件と学習資料を検討するときに参照。 関連　[DISCUSSION003 関心と表示内容](../main/DISCUSSION003-views.md)
+
+### [DISCUSSION006 試作と事前設計](../main/DISCUSSION006-design.md)
+
+既存の関連論点　[背景と潜在要求](DISCUSSION001-SUB003-context.md) ・ [AI の判断と権限](DISCUSSION001-SUB002-agent.md) ・ [開発者の理解](DISCUSSION005-SUB001-understanding.md)

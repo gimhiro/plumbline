@@ -1,6 +1,6 @@
 # DISCUSSION001　意思、原始情報、委任をどう区別するか
 
-[ロールごとの利用場面](../concept/roles.md) ・ [議論の現在地](../REVIEW.md) ・ 次へ [二つの設計書](../concept/documents.md)
+[ロールごとの利用場面](../concept/roles.md) ・ [議論の現在地](../REVIEW.md) ・ 次へ [文書の組み立て方](../concept/documents.md)
 
 ## 誰が何を決めたか
 

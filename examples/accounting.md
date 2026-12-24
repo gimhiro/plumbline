@@ -1,6 +1,6 @@
 # 一つの返金条件を四通りに読む
 
-[全体](../README.md) ・ [二つの設計書](../concept/documents.md) ・ [元の可否表と Agent 入力](refund.md)
+[全体](../README.md) ・ [文書の組み立て方](../concept/documents.md) ・ [元の可否表と Agent 入力](refund.md)
 
 [払い戻しの例](refund.md) と同じ架空の版を使った手書き見本。追加した文書名・案件名も仮定。実際の会計処理や生成結果を報告するものではない。
 

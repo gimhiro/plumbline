@@ -9,6 +9,11 @@
 - [IPA ユーザのための要件定義ガイド 第2版](https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/youkenteigi20190912.html) — [業務フローと例外](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=399) と [個々の業務処理の詳細](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=406) を区別する参考。範囲、抽出条件、詳細度を考える。
 - [ISO/IEC/IEEE 42010:2022 公開概要](https://www.iso.org/standard/74393.html) — アーキテクチャ記述、ビューポイントと、記述に用いる手法・ツールの関係を考える。Plumbline の標準構成は検討案であり、規格への適合を主張しない。
 
+### 試作と事前設計（DISCUSSION006）
+
+- [GOV.UK Service Manual — Making prototypes](https://www.gov.uk/service-manual/design/making-prototypes) — 早期に複数案を試す目的と、本番での利用を判断する条件を分けて考える。
+- [NASA Systems Engineering Handbook, §6.3 Interface Management](https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf#page=145) — 複数の担当にまたがる境界で何を共有し、どう変更を扱うかを考える。これらの資料から Plumbline の事前設計の粒度が一意に決まるわけではない。
+
 ## 1　SysML v2 を発展させる範囲（DISCUSSION002・DISCUSSION003）
 
 | 資料 | 参照する箇所と目的 |

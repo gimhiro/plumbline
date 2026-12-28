@@ -1,0 +1,4 @@
+worktree:
+  sharedDirectories:
+    - agent-guides
+    - agent-docs

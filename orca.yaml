@@ -2,3 +2,4 @@ worktree:
   sharedDirectories:
     - agent-guides
     - agent-docs
+    - secrets

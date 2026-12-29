@@ -1,6 +1,6 @@
-# 参考資料　論点別の一覧
+# 参考資料
 
-[概要](README.md) ・ [SysML v2 の検討](main/DISCUSSION002-sysml.md) ・ [サブ議論](side/README.md)
+[概要](README.md) ・ [議論の現状](REVIEW.md)
 
 [概念設計](concept/README.md) の背景に関する資料と、実装可能性を検証する資料を区別して整理した。標準で定義されている内容・実装例・経験報告・研究結果は区別する。リンク先の配布物は更新されるため、検証時に使用版を記録する。
 
@@ -11,10 +11,10 @@
 
 ### 共通内部表現の十分性と正規化
 
-- [Nash, Segoufin, Vianu (2010) — Views and Queries: Determinacy and Rewriting](https://dbucsd.github.io/paperpdfs/2010_3.pdf) — 与えられた情報から問い合わせの答えが一意に定まるかと、その答えを特定の言語で計算できるかを区別する。[情報を除外して差の有無を確認する方法](main/DISCUSSION001-intent.md)の参考文献である。論文のデータベースビューと Plumbline のロール別ビューは対象が異なる。
+- [Nash, Segoufin, Vianu (2010) — Views and Queries: Determinacy and Rewriting](https://dbucsd.github.io/paperpdfs/2010_3.pdf) — 与えられた情報から問い合わせの答えが一意に定まるかと、その答えを特定の言語で計算できるかを区別する。情報を除外して差の有無を確認する方法の参考文献である。論文のデータベースビューと Plumbline のロール別ビューは対象が異なる。
 - [Clifton — Normalization](https://www.cs.purdue.edu/homes/clifton/cs348/Normalization.pdf) — 冗長な更新・情報を失わない分解・依存関係の保存を検討する資料である。要求と観測の独立性や意思決定の由来を識別する方法は Plumbline 側の課題である。
 
-### 試作と事前設計（DISCUSSION006）
+### 試作と事前設計
 
 - [GOV.UK Service Manual — Making prototypes](https://www.gov.uk/service-manual/design/making-prototypes) — 早期に複数案を試作する目的と本番での利用を判断する条件を区別して検討する。
 - [NASA Systems Engineering Handbook, §6.3 Interface Management](https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf#page=145) — 複数の担当に関係する境界で共有する情報と変更の扱いを検討する。これらの資料だけでは Plumbline の事前設計の粒度は一意に定まらない。
@@ -27,7 +27,7 @@
 - [Four Dark Corners of Requirements Engineering](https://www.pamelazave.com/4dc.pdf) — 仕様とその成立に必要な業務・環境の前提を統合して要求の充足を検討する。
 - [Validation Obligations](https://arxiv.org/abs/2102.06037) — モデルを具体化する各段階で、形式的な検証と関係者の要求に対する適合性の確認を併用する提案である。Plumbline での実証は未実施である。
 
-## 1　SysML v2 の拡張範囲（DISCUSSION002・DISCUSSION003）
+## 1　SysML v2 の拡張範囲
 
 | 資料 | 参照箇所と目的 |
 |---|---|
@@ -41,7 +41,7 @@
 | [SysML v2 Release](https://github.com/Systems-Modeling/SysML-v2-Release) | 配布例、記法入門、モデルライブラリ |
 | [Pilot Implementation](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation) | 試作での記法の入力と可視化、仕様と実装の対応の確認 |
 
-## 2　意思・業務・品質の粒度（DISCUSSION001・DISCUSSION001-SUB001）
+## 2　意思・業務・品質の粒度
 
 - [IPA 要件定義とは](https://dx.ipa.go.jp/youken-teigi) ／ [事業要件と業務要件の整理](https://www.ipa.go.jp/archive/files/000004556.pdf#page=37) ／ [テクニカルプロセス](https://www.ipa.go.jp/publish/qv6pgp000000107j-att/000062659.pdf#page=12) — 従来の要求の範囲と閲覧者の区別を確認する。
 - [Impact Mapping](https://www.impactmapping.org/drawing.html) — 目的・関係者・期待する変化・成果物の関係を整理する。
@@ -50,7 +50,7 @@
 - [AWS ADR process](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html) — 技術的な決定の経緯と変更を記録する方法を確認する。
 - [Understanding Spec-Driven Development](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html) — Spec-first・Spec-anchored・Spec-as-source の比較と適用上の懸念を確認する。
 
-## 3　グラフ・設計書生成・構造の乖離（DISCUSSION003・DISCUSSION004・DISCUSSION004-SUB001）
+## 3　グラフ・設計書生成・構造の乖離
 
 - [Murphy, Notkin, Sullivan — Software Reflexion Models](https://www.cs.ubc.ca/~murphy/papers/rm/fse95.html) — 設計・実装・両者の対応を分離し、構造の違いを抽出した先行研究である。
 - [Structurizr](https://docs.structurizr.com/) ／ [Expressions](https://docs.structurizr.com/dsl/expressions) ／ [Filtered View](https://docs.structurizr.com/dsl/cookbook/filtered-view/) — 同一モデルから複数の図を生成する方法を確認する。
@@ -59,7 +59,7 @@
 - [jQAssistant](https://jqassistant.github.io/jqassistant/current/) ／ [Cypher](https://neo4j.com/docs/cypher-manual/current/introduction/cypher-overview/) — 構造の抽出・グラフの検索・制約の検査・レポートの出力方法を確認する。
 - [ArchUnit](https://www.archunit.org/userguide/html/000_Index.html) — コード上の依存や境界を機械的に検査する例である。
 
-## 4　形式表現・操作例・実装検証（DISCUSSION004・DISCUSSION002-SUB001・DISCUSSION003-SUB002）
+## 4　形式表現・操作例・実装検証
 
 - [NASA FRET](https://nari.arc.nasa.gov/sws-tc4-capabilities/capability/fret/) ／ [NASA Software Catalog](https://software.nasa.gov/software/ARC-18066-1) — 同一要求を構造化言語・論理・図・シミュレーションで確認する。
 - [Catala](https://book.catala-lang.org/) ／ [Literate programming](https://book.catala-lang.org/en/5-1-literate-programming.html) — 原文と形式記述を対応させる方法を確認する。完全形式化を検討する際の比較対象とする。
@@ -68,7 +68,7 @@
 - [Amazon S3 の事例](https://aws.amazon.com/blogs/storage/how-automated-reasoning-helps-us-innovate-at-s3-scale/) — 仕様と実装を同時に維持する方法と検証コストを確認する。
 - [Specification by Example](https://martinfowler.com/bliki/SpecificationByExample.html) — 具体例を合意と検証の両方に使う方法を確認する。
 
-## 5　Agent と人間の理解（DISCUSSION005・DISCUSSION005-SUB001・DISCUSSION001-SUB002）
+## 5　Agent と人間の理解
 
 - [OpenAI Harness Engineering](https://openai.com/index/harness-engineering/) — 短い案内文から必要な知識を参照する構成を確認する。個別チームの経験報告である。
 - [Aider Repository Map](https://aider.chat/docs/repomap.html) — 依存グラフで関連情報を選択し、トークン数を予算内に制限する方法を確認する。
@@ -86,4 +86,4 @@ arXiv の資料は研究報告として扱う。プロジェクト規則の違�
 - [StrictDoc User Guide](https://strictdoc.readthedocs.io/en/latest/latest/docs/strictdoc_01_user_guide.sdoc.html) — UID の接頭辞と連番の例、機械的な追跡に使う MID との用途の違いを確認する。
 - [GitHub Docs のサブ Issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/browsing-sub-issues) — 親子間を双方向に参照できる階層の例である。
 
-`DISCUSSION001-SUB001` は Plumbline で論点の種別と所属を判別するための命名規則である。この書式は各標準・製品の必須要件に含まれない。
+`DISC-A` の形式は Plumbline で論点を識別するための命名規則である。この書式は各標準・製品の必須要件に含まれない。

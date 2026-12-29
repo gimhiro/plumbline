@@ -9,7 +9,7 @@ Plumbline は、人の意思から実装・検証までを追跡できる共通�
 - 全体と読む順序: `README.md`
 - 議論の現状と未決定の論点: `REVIEW.md`
 - 概念モデルと用語: `concept/`
-- 主議論とサブ議論: `main/`、`side/`
+- 論点: `discussions/`
 - 具体例: `examples/`
 - 経緯と旧論点: `history.md`
 

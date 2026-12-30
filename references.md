@@ -59,6 +59,28 @@
 - [jQAssistant](https://jqassistant.github.io/jqassistant/current/) ／ [Cypher](https://neo4j.com/docs/cypher-manual/current/introduction/cypher-overview/) — 構造の抽出・グラフの検索・制約の検査・レポートの出力方法を確認する。
 - [ArchUnit](https://www.archunit.org/userguide/html/000_Index.html) — コード上の依存や境界を機械的に検査する例である。
 
+### ビューの自動生成の事例
+
+[DISC-2 ビューの自動生成](discussions/DISC-2-view-generation.md)で調べた事例の主な出典である。個別の出典は論点の文書に記載した。
+
+規則による生成:
+
+- [Structurizr DSL の仕様](https://docs.structurizr.com/dsl/language) — 一つのモデルから範囲の異なる構成図を生成する方法を確認する。
+- [M2Doc リファレンス](https://www.m2doc.org/ref-doc/nightly/index.html) ／ [Capella 向けチュートリアル](https://www.m2doc.org/capella/) — モデルとテンプレートから Word の仕様書を生成する方法を確認する。
+- [NASA FRET の意味の表示](https://github.com/NASA-SW-VnV/fret/blob/master/fret-electron/docs/_media/semantics/semanticsOverview.md) — 制限付き英語の要求から説明文・図・論理式を生成する方法を確認する。
+- [Fern の文書サイトの仕組み](https://buildwithfern.com/learn/docs/getting-started/how-it-works) ／ [SDK の仕組み](https://buildwithfern.com/learn/sdks/current/overview/how-it-works) — API 定義から生成する部分と人が書く部分の分担を確認する。
+- [Spring Modulith の文書生成](https://docs.spring.io/spring-modulith/reference/documentation.html) — Java のコードから構成図と一覧表を生成する方法を確認する。
+
+AI による生成と正確さの確認:
+
+- [CodeWiki](https://arxiv.org/abs/2510.24428) — コードの解析結果から AI がリポジトリ全体の文書を書く方法と、公式文書に基づく評価方法を確認する。
+- [DocAgent](https://arxiv.org/abs/2504.08725) — 依存関係の順にコードの説明を書く方法と、説明に出てくる要素の実在を確認する方法を参照する。
+- [Identifying Inaccurate Descriptions in LLM-generated Code Comments via Test Execution](https://arxiv.org/abs/2406.14836) — AI が書いた説明の誤りの割合と、説明から作ったテストで誤りを見つける方法を確認する。
+- [On the Viability of Requirements Generation From Code](https://arxiv.org/abs/2606.25550) — コードから生成した要求が実装と合うかを人が判定した結果を確認する。対象は 2 件のソフトウェアである。
+- [ReqGenX](https://arxiv.org/abs/2607.16564) — 要求仕様書を分解して再構成する過程で、根拠のない記述と失われた情報を分けて測る方法を確認する。
+- [LACY](https://arxiv.org/abs/2603.25391) — AI の下書きを専門家が直した学習資料と、AI だけで作った学習資料の比較を確認する。学習者は 5 人である。
+- 開発コンテキストの評価は「5　Agent と人間の理解」の Evaluating AGENTS.md を参照する。
+
 ## 4　形式表現・操作例・実装検証
 
 - [NASA FRET](https://nari.arc.nasa.gov/sws-tc4-capabilities/capability/fret/) ／ [NASA Software Catalog](https://software.nasa.gov/software/ARC-18066-1) — 同一要求を構造化言語・論理・図・シミュレーションで確認する。

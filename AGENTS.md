@@ -17,8 +17,9 @@ Plumbline は、人の意思から実装・検証までを追跡できる共通�
 
 ## 変更の進め方
 
-- 統合ブランチは `develop`。作業ブランチは `origin/develop` から作る。
-- 作業ブランチに commit し、`origin/develop` を取り込んでから push して `develop` 向けの PR を作る。
-- PR の merge はメンテナーが行う。`develop` と `main` へ直接 push しない。
+- 共有ブランチは `develop`。`develop` と `main` へ直接 push せず、PR で提出する。
+- `origin/develop` から自分のブランチを作る。push するブランチの名前は `<GitHub のユーザー名>/<英語の短い名前>` とする。
+- 提出の前に `origin/develop` の最新と同期する。PR の merge はメンテナーが行う。
+- PR の題名、本文、commit message に、個人の作業管理の番号（`TASK` など）を書かない。
 - 議論の結論はリポジトリの文書に書く。未回答の論点を承認済みとして扱わない。
 - 秘密情報と個人環境のパスを commit しない。

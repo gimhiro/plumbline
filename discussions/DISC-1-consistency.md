@@ -22,7 +22,14 @@
 
 ## 既存の事例
 
-2026-12-30 に一次資料で確認した。確認した版は ArchUnit 1.5.1、Spring Modulith 2.2.0、ShardStore の論文（SOSP 2021）である。ShardStore の現状は確認していない。
+一次資料で確認した。どの事例も動かして試してはいない。
+
+| 確認日 | 事例と確認した版 |
+|---|---|
+| 2026-12-30 | ArchUnit 1.5.1、Spring Modulith 2.2.0、ShardStore の論文（SOSP 2021） |
+| 2026-12-31 | Cedar の論文（FSE 2024）、Schemathesis 4.36.5 の文書と論文（2021）、Software Reflexion Models の論文（FSE 1995）、LLM による照合の論文 4 件（2025〜2026） |
+
+論文で確認した事例の現状は確認していない。
 
 資料とソースコードで確認した内容には出典を付ける。「推測」と書いた項目は調査担当の解釈であり、資料には記載がない。検証対象と保証の強さへの分類も、調査担当がこの文書の区分を当てはめたものである。
 
@@ -41,8 +48,12 @@
 | ArchUnit | 構造。完全性と継続性は一部 | 全件の検査 | 規則または PlantUML のコンポーネント図 |
 | Amazon S3 / ShardStore | 振る舞い、継続性 | 主に試した範囲での確認。小さなコードと一部の性質は証明 | 参照モデル、検査用のコード |
 | Spring Modulith | 構造 | 全件の検査 | パッケージの配置、公開範囲と許可する依存の注釈 |
+| Cedar | 振る舞い、継続性 | モデルの性質は証明。モデルと実装の一致は試した範囲での確認 | Lean のモデルと証明、入力の生成器 |
+| Schemathesis | 振る舞い。完全性は一部 | 試した範囲での確認 | OpenAPI などの API 定義、独自の検査 |
+| Software Reflexion Models | 構造、完全性 | 全件の検査 | 設計のモデル、コードとの対応表 |
+| LLM による照合 | 意味、振る舞い。完全性は一部 | 方式により異なる。LLM の判定だけに頼る方式は上の三区分のどれにも当たらない | 自然言語の要求、受け入れ条件、API の文書 |
 
-三つの事例とも、実装が上位の業務要求を満たすかという「意味」の検証は資料に記載がない。
+業務要求と実装の対応を「意味」として直接調べる事例は LLM による照合だけである。ほかの六つの事例の資料には、上位の業務要求を満たすかの検証は記載がない。
 
 ### ArchUnit
 
@@ -133,6 +144,148 @@ Spring Boot アプリケーションのコードからモジュールのモデ�
 - 許可する依存を宣言していないモジュールで増えた、公開 API への依存。循環しない限り違反にならない（[Verification](https://docs.spring.io/spring-modulith/reference/verification.html)）。
 - 推測: モデルはコードから作られるため、コードと注釈が一緒に誤って変わると違反にならない。独立した設計書との一致を調べるには、別の入力との比較が必要になる。
 - 推測: ArchUnit と同じく、リフレクションによる依存と、処理の条件や結果の誤りは検出できない。
+
+### Cedar
+
+Cedar はアプリケーションの認可の規則を書く言語である。仕様に当たる実行可能なモデルを Lean で書き、本番の実装を Rust で書く。同じ入力を両方に与えて結果を比較する（[論文 §1](https://arxiv.org/pdf/2407.01688#page=1)、[§4](https://arxiv.org/pdf/2407.01688#page=4)）。
+
+**検証対象と保証の強さ**
+
+| 確認する性質 | 方法 | 保証の強さ | 出典 |
+|---|---|---|---|
+| モデルが設計上の性質を満たすこと。禁止の規則が許可より優先される、許可の規則がなければ拒否するなど | Lean による証明 | モデルの範囲での証明 | [§3.2](https://arxiv.org/pdf/2407.01688#page=3) |
+| 認可の判定と規則の検査で、モデルと実装の結果が一致すること | ランダムな入力による差分テスト | 試した範囲での確認 | [§4](https://arxiv.org/pdf/2407.01688#page=4) |
+| モデルのない部分の性質。構文解析と整形の往復など | 性質に基づくテスト | 試した範囲での確認 | [§4.2](https://arxiv.org/pdf/2407.01688#page=5) |
+
+- 継続性: サポート中の版を対象に毎日、検査の対象ごとに 6 時間実行する（[§4.3](https://arxiv.org/pdf/2407.01688#page=5)）。
+- 証明の過程で 4 件、差分テストと性質に基づくテストで 21 件の不具合を見つけて直した（[§1](https://arxiv.org/pdf/2407.01688#page=2)）。差分テストで見つかった不具合には、モデル側の誤りも含まれる（[表 3](https://arxiv.org/pdf/2407.01688#page=8)）。
+
+**入力と自動で得られる情報**
+
+- 人が用意して維持する入力: モデル、証明、検査する性質、入力の生成器。
+- 自動で得られる情報: 生成した入力、モデルと実装の結果の差、カバレッジ（[§4](https://arxiv.org/pdf/2407.01688#page=4)）。
+- 規模: Rust の本番コード 15,693 行に対し、モデルは 1,673 行、証明は 5,714 行である。本番コードにはモデルのない構文解析器 4,114 行を含む（[表 1](https://arxiv.org/pdf/2407.01688#page=3)）。
+
+**検出できないもの**
+
+- 生成器が作らない入力で起きる不具合。構文の誤った規則や、テストの対象にしなかった API で見逃しがあった（[§4.3](https://arxiv.org/pdf/2407.01688#page=5)、[表 4](https://arxiv.org/pdf/2407.01688#page=8)）。
+- 利用者が書いた認可の規則が、意図した権限の設計と合っているか。規則を正しく書く責任は利用者にある（[Security](https://docs.cedarpolicy.com/other/security.html)）。
+- 推測: 業務アプリケーションに同じ方法を使う場合は、業務規則ごとにモデルを書く必要がある。モデルが業務要求と違っていれば、実装と一致しても誤りは残る。
+
+### Schemathesis
+
+OpenAPI や GraphQL などの API 定義からテストの入力を作り、動いている API の応答を定義と照合するツールである（[論文 §1](https://arxiv.org/pdf/2112.10328#page=1)、[Checks](https://schemathesis.readthedocs.io/en/stable/reference/checks/)）。
+
+**検証対象**
+
+- 振る舞い: 応答の状態コード、ヘッダー、本文の形式が定義に合うかを調べる。定義に反する入力を拒否し、定義に合う入力を受け付けるかも調べる（[Checks](https://schemathesis.readthedocs.io/en/stable/reference/checks/#core-response-validation)）。
+- 複数の操作にまたがる振る舞い: 削除した資源が残っていないか、作成した資源を取得できるかを調べる。操作の間のつながりが分かる場合に限る（[Stateful behavior](https://schemathesis.readthedocs.io/en/stable/reference/checks/#stateful-behavior)）。
+- 完全性の一部: 双方向で次の違いを検出する。
+
+| 方向 | 検出するもの | 出典 |
+|---|---|---|
+| 実装にあって定義にない | 定義にない状態コード | [status_code_conformance](https://schemathesis.readthedocs.io/en/stable/reference/checks/#status_code_conformance) |
+| 実装にあって定義にない | 定義にあるパスで受け付ける、定義にない HTTP メソッド | [unsupported_method](https://schemathesis.readthedocs.io/en/stable/reference/checks/#unsupported_method) |
+| 定義にあって実装にない | 応答に欠けている必須の項目 | [response_schema_conformance](https://schemathesis.readthedocs.io/en/stable/reference/checks/#response_schema_conformance) |
+| 定義にあって実装にない | `Allow` ヘッダーに含まれない HTTP メソッド。応答にこのヘッダーがある場合に限る | [allow_header_conformance](https://schemathesis.readthedocs.io/en/stable/reference/checks/#allow_header_conformance) |
+
+**保証の強さ**
+
+- 定義の制約から作った境界値と、ランダムな入力を使う（[Data generation](https://schemathesis.readthedocs.io/en/stable/explanations/data-generation/#testing-phases)）。区分は試した範囲での確認に当たる。
+
+**入力と自動で得られる情報**
+
+- 人が用意して維持する入力: API 定義、認証情報、テスト用のデータ。API に固有の規則を調べるには、独自の検査を Python で書く（[Extending](https://schemathesis.readthedocs.io/en/stable/guides/extending/#custom-validation-checks)）。
+- 自動で得られる情報: 入力、定義との違い、失敗を再現する縮小した入力（[Data generation](https://schemathesis.readthedocs.io/en/stable/explanations/data-generation/#shrinking-and-failure-handling)）。
+
+**検出できないもの**
+
+- 定義に書けない制約への違反。論文はデータベースの制約、時刻の順序、エンドポイント間の関係を例に挙げ、人の判断と手書きのテストが引き続き必要だとしている（[論文 §1](https://arxiv.org/pdf/2112.10328#page=1)）。
+- 推測: 定義に書かれていないパス。入力を定義から作るため、そのパスにはリクエストを送らない。
+- 推測: 定義にあって実装にないパスは、確実には検出できない。404 は標準の設定で許容される応答に含まれ（[positive_data_acceptance](https://schemathesis.readthedocs.io/en/stable/reference/checks/#positive_data_acceptance)）、応答の 1 割以上が 404 の場合はテスト用データの不足として警告される（[missing_test_data](https://schemathesis.readthedocs.io/en/stable/reference/warnings/#missing_test_data)）。定義に 404 がなければ、定義にない状態コードとして違反になる。
+- 推測: [返金の例](../examples/refund.md)で残額と同額の申請が拒否される不具合は、残額との関係が定義にないため標準の検査では業務規則の違反と判定できない。BIZREQ-2 部分返金の許可を独自の検査として書く必要がある。
+
+### Software Reflexion Models
+
+人が書いた設計のモデルと、コードから抽出した呼び出しなどの関係を、対応表を使って比較する手法である（[論文 §1](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=1)）。1995 年の論文であり、設計にあって実装にないものと、実装にあって設計にないものの両方を示す。
+
+**検証対象**
+
+- 構造と完全性: 比較の結果を次の三つに分ける（[§2](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=3)）。
+
+| 結果 | 意味 |
+|---|---|
+| convergence | 設計と実装の両方にある関係 |
+| divergence | 実装にあって設計にない関係 |
+| absence | 設計にあって実装にない関係 |
+
+- 適用例: 25 万行の NetBSD と 100 万行を超える Excel の構造の把握に使われた。6,000 行の C++ の実装を事前の設計書と比較し、すべて一致した例もある（[§2](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=2)、[§4](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=7)）。
+
+**保証の強さ**
+
+- 抽出した関係のうち対応表に当たるものをすべて比較する。区分は全件の検査に当たる。
+
+**入力と自動で得られる情報**
+
+- 人が用意して維持する入力: 設計のモデルと対応表。対応表は正規表現でまとめて書ける（[§2](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=3)）。Excel の例では約 1,000 項目になった（[§4](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=7)）。
+- 自動で得られる情報: 別のツールでコードから抽出した関係、三つに分けた結果、各結果の元になったコードの箇所。
+
+**検出できないもの**
+
+- 対応表に含めていないコードの関係。対応表から漏れた要素を調べる問い合わせはある（[§6](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=9)）。
+- absence の原因の区別。実装がない場合と対応表が不完全な場合があり、人が調べる（[§6](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=9)）。
+- 推測: 比較するのは要素の間の関係なので、処理の条件や結果の違いと、業務規則の実装漏れは分からない。
+
+### LLM による要求や文書とコードの照合
+
+自然言語の要求や文書とコードの不一致を LLM で見つける方法である。実務の報告 2 件、テストを組み合わせる研究 1 件、LLM の判定の誤りを測った研究 1 件を確認した。
+
+| 資料 | 照合するもの | 方法 |
+|---|---|---|
+| [ARC-V](https://solar.cs.ucl.ac.uk/pdf/baker2026fse.pdf)（JPMorganChase、2026） | チケットの要求・受け入れ条件と、変更したコード | 受け入れ条件ごとに LLM が充足を判定し、不一致と漏れを指摘する（[§3.2](https://solar.cs.ucl.ac.uk/pdf/baker2026fse.pdf#page=4)） |
+| [NIO の事例](https://arxiv.org/pdf/2605.17926)（2026） | 車載 WiFi のセキュリティ要求とコード | LLM が要求から検証できる規則を抽出し、別の段階でコードと照合する。曖昧な要求と矛盾する要求は規則にせず、問題として記録する（[§II](https://arxiv.org/pdf/2605.17926#page=2)） |
+| [CASCADE](https://arxiv.org/pdf/2604.19400)（2026） | メソッドの文書とコード | LLM が文書からテストとコードを別々に作る。既存のコードが失敗し、作ったコードが成功するテストがある場合などに限って報告する（[§1](https://arxiv.org/pdf/2604.19400#page=4)） |
+| [Jin と Chen の研究](https://arxiv.org/pdf/2508.12358)（2025） | 小さなプログラムの課題文と正しいコード | 正しいコードを LLM が要求どおりと判定する割合を測る（[§2.2](https://arxiv.org/pdf/2508.12358#page=2)） |
+
+**検証対象と保証の強さ**
+
+- ARC-V と NIO の事例は意味と振る舞いを対象とする。ARC-V は要求にあって実装にないものも指摘する（[§3.2](https://solar.cs.ucl.ac.uk/pdf/baker2026fse.pdf#page=4)）。結果は LLM の判定であり、三つの保証の強さのどれにも当たらない。ARC-V では指摘の採否を開発者が決め、その後に 2 人以上でコードをレビューする（[§3](https://solar.cs.ucl.ac.uk/pdf/baker2026fse.pdf#page=3)）。
+- CASCADE は振る舞いを対象とする。テストを実行するため試した範囲での確認に近いが、期待する結果を LLM が作るので、テスト自体が誤る場合がある。
+
+**誤検出と見逃しの測定結果**
+
+| 資料 | 誤検出 | 見逃し |
+|---|---|---|
+| ARC-V | 誤検出の割合として示した値はない | 79% という値があるが、説明が一致しない。概要は本番に出た不具合のうち事前に見つけた割合とし、評価の節は不具合を予測したチケットのうち実際に不具合があった割合とする（[概要](https://solar.cs.ucl.ac.uk/pdf/baker2026fse.pdf#page=1)、[§4.2.2](https://solar.cs.ucl.ac.uk/pdf/baker2026fse.pdf#page=9)） |
+| NIO の事例 | 指摘 8 件のうち、人が確認した範囲で 0 件。確認した件数は記載がない（[§III](https://arxiv.org/pdf/2605.17926#page=3)） | 測定していない（[§III](https://arxiv.org/pdf/2605.17926#page=3)） |
+| CASCADE。不一致と一致が半数ずつのデータ | 適合率 0.88（[表 3](https://arxiv.org/pdf/2604.19400#page=16)） | 再現率 0.21。不一致の約 8 割を見逃す（[表 3](https://arxiv.org/pdf/2604.19400#page=16)） |
+| CASCADE。実際のリポジトリ | 9 件のリポジトリの合計で誤検出 44 件、正しい検出 30 件。合計は表の値から計算した（[表 4](https://arxiv.org/pdf/2604.19400#page=18)） | 記載がない |
+| Jin と Chen の研究 | 判定だけを求めると正しいコードの 20.0〜47.6%、説明と修正案も求めると 25.0〜89.0% を要求に合わないと判定した。値は表の正答率から計算した（[表 1](https://arxiv.org/pdf/2508.12358#page=3)） | 正しいコードだけを使うため測定していない |
+
+- ARC-V の評価には、別の LLM による自動の判定を使う。その説明を人が確認したところ、抽出したチケットの 80% で正しかった（[§4.1](https://solar.cs.ucl.ac.uk/pdf/baker2026fse.pdf#page=8)）。
+- Jin と Chen の研究のモデルは GPT-4o、Claude 3.5 Sonnet、Gemini 2.0 Flash である。要求から義務を抽出してから照合する指示などでは、多くの条件で正答率が上がった（[表 2](https://arxiv.org/pdf/2508.12358#page=4)）。
+- 資料ごとに対象と指標が異なるため、数値は相互に比較できない。
+
+**入力と自動で得られる情報**
+
+- 人が用意して維持する入力: 要求、受け入れ条件、API の文書、要求とコードの変更の対応。ARC-V はチケットに結び付いた commit を使う。
+- 自動で得られる情報: 不一致の候補とその説明。NIO の事例では要求自体の問題も得られ、222 項目から 75 件の問題を報告した（[§III](https://arxiv.org/pdf/2605.17926#page=3)）。
+
+**検出できないもの**
+
+- 要求とコードの対応が分からない部分。NIO の事例では、対応の情報が欠けていたため判断が分かれた指摘があった（[§III](https://arxiv.org/pdf/2605.17926#page=3)）。
+- 文書の記述が足りない部分の正誤。CASCADE では、生成したテストとコードが同じ誤った仮定を置いた例がある（[§6.2](https://arxiv.org/pdf/2604.19400#page=17)）。
+- 実装にあって要求にないもの。4 件の資料には、これを網羅して検出したという記載がない。
+- 推測: 指摘がないことは、要求を満たすことの根拠にならない。見逃しの割合が高いか、測定されていないためである。
+
+### 確認できなかったこと
+
+2026-12-31 の検索は英語の 3 件で、要求や設計書とコードの不一致の検出、LLM による要求の充足の判定、業務規則とコードの双方向の対応を対象とした。次の内容は、確認した資料では見つからなかった。
+
+- 業務規則の実装について、設計にあって実装にないものと、実装にあって設計にないものの両方を網羅して検出した事例。双方向の検出を確認できたのは、構造の関係と API 定義の一部である。
+- 業務要求とコードの照合で、誤検出と見逃しの両方を測定した実務の事例。
+
+DMN の決定表と実装を照合する方法は調べていない。
 
 ## 未決定の論点
 

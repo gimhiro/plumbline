@@ -52,12 +52,13 @@
 
 ## 3　グラフ・設計書生成・構造の乖離
 
-- [Murphy, Notkin, Sullivan — Software Reflexion Models](https://www.cs.ubc.ca/~murphy/papers/rm/fse95.html) — 設計・実装・両者の対応を分離し、構造の違いを抽出した先行研究である。
+- [Murphy, Notkin, Sullivan — Software Reflexion Models](https://www.cs.ubc.ca/~murphy/papers/rm/fse95.html) ／ [論文](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf) — 設計・実装・両者の対応を分離し、構造の違いを抽出した先行研究である。
 - [Structurizr](https://docs.structurizr.com/) ／ [Expressions](https://docs.structurizr.com/dsl/expressions) ／ [Filtered View](https://docs.structurizr.com/dsl/cookbook/filtered-view/) — 同一モデルから複数の図を生成する方法を確認する。
 - [LikeC4 View predicates](https://likec4.dev/dsl/views/predicates/) — 表示する要素と関係の選択方法を確認する。
 - [StrictDoc Traceability](https://strictdoc.readthedocs.io/en/latest/latest/docs/strictdoc_01_user_guide.sdoc-TRACE.html) — 参照情報を要求とコードのどちらに記録するかを検討する。
 - [jQAssistant](https://jqassistant.github.io/jqassistant/current/) ／ [Cypher](https://neo4j.com/docs/cypher-manual/current/introduction/cypher-overview/) — 構造の抽出・グラフの検索・制約の検査・レポートの出力方法を確認する。
 - [ArchUnit](https://www.archunit.org/userguide/html/000_Index.html) — コード上の依存や境界を機械的に検査する例である。
+- [Spring Modulith — Verification](https://docs.spring.io/spring-modulith/reference/verification.html) — コードから作ったモジュールのモデルで循環と依存の違反を検査する例である。
 
 ### ビューの自動生成の事例
 
@@ -88,7 +89,17 @@ AI による生成と正確さの確認:
 - [Lean](https://lean-lang.org/) ／ [Lean リファレンス](https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/) — 証明とプログラム仕様の記述方法を確認する。
 - [AWS Lean Into Verified Software Development](https://aws.amazon.com/blogs/opensource/lean-into-verified-software-development/) ／ [Cedar の検証方法](https://docs.cedarpolicy.com/other/security.html) — モデル上の証明と本番実装の差分テストの境界を確認する。
 - [Amazon S3 の事例](https://aws.amazon.com/blogs/storage/how-automated-reasoning-helps-us-innovate-at-s3-scale/) — 仕様と実装を同時に維持する方法と検証コストを確認する。
+- [Using Lightweight Formal Methods to Validate a Key-Value Storage Node in Amazon S3](https://jamesbornholt.com/papers/shardstore-sosp21.pdf) — ShardStore の参照モデルと実装を比較する方法、検証の規模、見逃しを確認する。
+- [How We Built Cedar: A Verification-Guided Approach](https://arxiv.org/abs/2407.01688) — モデルの証明と差分テストで見つかった不具合と見逃しを確認する。
+- [Schemathesis — Checks](https://schemathesis.readthedocs.io/en/stable/reference/checks/) ／ [論文](https://arxiv.org/abs/2112.10328) — API 定義から作ったテストで検出できる違いと、定義に書けない制約を確認する。
 - [Specification by Example](https://martinfowler.com/bliki/SpecificationByExample.html) — 具体例を合意と検証の両方に使う方法を確認する。
+
+### LLM による要求や文書とコードの照合
+
+- [Industrial Deployment of an AI Multi-Agent System for Requirements-Driven Code Verification](https://solar.cs.ucl.ac.uk/pdf/baker2026fse.pdf) — チケットの受け入れ条件とコードを照合する ARC-V の運用報告である。79% という値の説明が論文の中で一致しない。
+- [LLM-Based Static Verification of Code Against Natural-Language Requirements](https://arxiv.org/abs/2605.17926) — 要求から規則を抽出してコードと照合する実務の報告である。見逃しは測定していない。
+- [CASCADE](https://arxiv.org/abs/2604.19400) — 文書から生成したテストで不一致を検出する研究である。適合率と再現率を確認する。
+- [Uncovering Systematic Failures of LLMs in Verifying Code Against Natural Language Specifications](https://arxiv.org/abs/2508.12358) — 正しいコードを LLM が要求に合わないと判定する割合を測った研究である。
 
 ## 5　Agent と人間の理解
 

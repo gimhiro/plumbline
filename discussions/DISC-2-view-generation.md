@@ -1,6 +1,6 @@
-# DISC-B　完全な内部表現からの自動ビュー生成
+# DISC-2 ビューの自動生成
 
-[議論の現状](../REVIEW.md) ・ [概念モデルと用語](../concept/model.md) ・ [DISC-A 整合性保証](DISC-A-consistency.md)
+[議論の現状](../REVIEW.md) ・ [概念モデルと用語](../concept/model.md) ・ [DISC-1 整合性保証](DISC-1-consistency.md)
 
 大課題「④ ビュー生成」に属する論点である。
 
@@ -27,7 +27,7 @@
 | Capella + M2Doc | 同一モデルからシステム仕様書や論理仕様書を生成する |
 | NASA FRET | 同一要求を自然言語・数理論理・図・シミュレーションで表現する |
 | Fern | 同一 API 定義からドキュメント・SDK・AI 向け MCP サーバーを生成する |
-| Spring Modulith | 同一モデルから構成図と表形式の設計資料を生成する。制約の検証にも使うため DISC-A にも関係する |
+| Spring Modulith | 同一モデルから構成図と表形式の設計資料を生成する。制約の検証にも使うため DISC-1 整合性保証にも関係する |
 
 ## 未決定の論点
 

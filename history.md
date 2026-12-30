@@ -63,14 +63,24 @@ AI による実装が普及しても、開発主体の間で共有する意味�
 
 以前の論点をすべて外し、五つの要素の間にある四つの大課題から論点を定義し直した。共通内部表現の構築とビュー生成を最優先とし、要望・制約の特定を次、実現を最後とした。
 
-共通内部表現のデータ構造と正規化を決めるには、検証に必要な表現能力と生成に必要な表現能力を先に確かめる必要がある。このため [DISC-A](discussions/DISC-A-consistency.md) と [DISC-B](discussions/DISC-B-view-generation.md) を新しく定義した。
+共通内部表現のデータ構造と正規化を決めるには、検証に必要な表現能力と生成に必要な表現能力を先に確かめる必要がある。このため [DISC-1 整合性保証](discussions/DISC-1-consistency.md) と [DISC-2 ビューの自動生成](discussions/DISC-2-view-generation.md) を新しく定義した。
 
 - `main/` と `side/` の議論文書 14 件を削除した。内容は [v0.7 の版](https://github.com/gimhiro/plumbline/tree/793cd12)から参照できる。
 - `REVIEW.md` には確認済みの方針だけを残した。未決定の論点は引き継いでいない。
 
 ## 論点 ID の整理
 
-v0.8 からは `DISC-A` の形式を使う。次の説明と対応表は v0.7 までの ID を対象とする。
+v0.8 からは `DISC-1` の形式を使い、[ID の規則](README.md#id-の規則)に従って名前と組にして書く。記号だけでは内容が分からないため、2026-12-30 に次のとおり変更した。
+
+| 変更前 | 変更後 |
+|---|---|
+| DISC-A | DISC-1 整合性保証 |
+| DISC-B | DISC-2 ビューの自動生成 |
+| BIZREQ001 | BIZREQ-1 過払い防止 |
+| BIZREQ002 | BIZREQ-2 部分返金の許可 |
+| TECHREQ001 | TECHREQ-1 決済 SDK からの分離 |
+
+次の説明と対応表は v0.7 までの ID を対象とする。
 
 最初の GitHub 版では主議論とサブ議論を別々に採番したため、子論点の ID だけでは種別と所属を判別しにくかった。v0.7 では [親論点と子論点の対応](https://github.com/gimhiro/plumbline/blob/793cd12/side/README.md) から双方を参照できる。次の表の TOPIC は初期の論点を参照するための固定番号であり、v0.7 の論点には DISCUSSION で始まる ID を使った。
 

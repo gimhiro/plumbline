@@ -22,12 +22,12 @@ flowchart LR
 
 | 優先順位 | 大課題 | 位置付け | 論点 |
 |---|---|---|---|
-| 最優先 | ③ 共通内部表現の構築 | 実装と設計の整合性を保証する | [DISC-A　アプリケーションと設計書の整合性保証](discussions/DISC-A-consistency.md) |
-| 最優先 | ④ ビュー生成 | 内部表現から各種文書を自動生成する | [DISC-B　完全な内部表現からの自動ビュー生成](discussions/DISC-B-view-generation.md) |
+| 最優先 | ③ 共通内部表現の構築 | 実装と設計の整合性を保証する | [DISC-1 整合性保証](discussions/DISC-1-consistency.md) |
+| 最優先 | ④ ビュー生成 | 内部表現から各種文書を自動生成する | [DISC-2 ビューの自動生成](discussions/DISC-2-view-generation.md) |
 | 次 | ① 要望・制約の特定 | 何を特定し、記録する必要があるかを決める | 未定義 |
 | 最後 | ② 実現 | ほかの三つとの整合性を維持しながら開発する | 未定義 |
 
-共通内部表現のデータ構造と正規化は、DISC-A と DISC-B の結論を得てから検討する。順序の理由は[議論の現状](REVIEW.md)に記載している。
+共通内部表現のデータ構造と正規化は、DISC-1 整合性保証と DISC-2 ビューの自動生成の結論を得てから検討する。順序の理由は[議論の現状](REVIEW.md)に記載している。
 
 ## 文書の構成
 
@@ -38,7 +38,7 @@ flowchart LR
 | 03 | [ロールごとの利用場面](concept/roles.md) | PO・Developer・Agent に必要な情報と次の作業 |
 | 04 | [文書の構成方法と標準構成](concept/documents.md) | 要求を具体化する体系と関心別の閲覧方法の両立 |
 | 05 | [議論の現状](REVIEW.md) | 議論の順序と確認済みの方針 |
-| 06 | [DISC-A](discussions/DISC-A-consistency.md) ・ [DISC-B](discussions/DISC-B-view-generation.md) | 先に検討する二つの論点 |
+| 06 | [DISC-1 整合性保証](discussions/DISC-1-consistency.md) ・ [DISC-2 ビューの自動生成](discussions/DISC-2-view-generation.md) | 先に検討する二つの論点 |
 
 具体例は[返金の境界条件](examples/refund.md)と[同じ情報から生成する会計設計書](examples/accounting.md)に記載している。掲載例は手作業で作成した見本である。技術選定は未決定であり、生成器の実装と実験結果はまだない。
 
@@ -46,12 +46,20 @@ flowchart LR
 
 ## ID の規則
 
-論点は `DISC-A` の形式で表記し、定義した順にアルファベットを割り当てる。タイトルや掲載順を変更しても ID は維持し、欠番は再利用しない。`DISC-A` の A は、概念モデルで発言・反応を表す記号 A と関係しない。
+ID は `種類名-連番` の形式で、必ず「ID + 名前」の組で書く。ID は対象を指すため、名前は内容を伝えるために使う。
 
-| ID の例 | 種類 | 対象 |
+- 種類名は 3 文字以上の大文字の英字とし、読んで種類が分かる語か略語にする。
+- 連番は種類ごとに定義した順で 1 から始め、0 で桁を埋めない。
+- 名前や掲載順を変更しても ID は維持し、欠番は再利用しない。
+- ファイル名は `DISC-1-consistency.md` のように ID と英語の短い名前を組にする。
+- 図や JSON の値のように ID だけを置く場合は、同じ文書に名前との対応を書く。
+
+| 種類名 | 種類 | 例 |
 |---|---|---|
-| [DISC-A](discussions/DISC-A-consistency.md) | 論点 | アプリケーションと設計書の整合性保証 |
-| [BIZREQ001](examples/refund.md) | 業務要求 | PO が求める過払い防止 |
-| [TECHREQ001](examples/refund.md) | 技術要求 | 開発者が求める依存の分離 |
+| `DISC` | 論点 | [DISC-1 整合性保証](discussions/DISC-1-consistency.md) |
+| `BIZREQ` | 業務要求 | [BIZREQ-1 過払い防止](examples/refund.md) |
+| `TECHREQ` | 技術要求 | [TECHREQ-1 決済 SDK からの分離](examples/refund.md) |
+
+新しい種類が必要になった場合は、使う前にこの表へ追加する。
 
 v0.7 以前の `DISCUSSION`・`TEST`・`TOPIC` で始まる ID は[経緯](history.md)から参照する。新しい論点や試験には使わない。

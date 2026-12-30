@@ -1,6 +1,6 @@
-# DISC-A　アプリケーションと設計書の整合性保証
+# DISC-1 整合性保証
 
-[議論の現状](../REVIEW.md) ・ [概念モデルと用語](../concept/model.md) ・ [DISC-B 各種ビューの自動生成](DISC-B-view-generation.md)
+[議論の現状](../REVIEW.md) ・ [概念モデルと用語](../concept/model.md) ・ [DISC-2 ビューの自動生成](DISC-2-view-generation.md)
 
 大課題「③ 共通内部表現の構築」に属する論点である。
 
@@ -28,7 +28,7 @@
 |---|---|---|
 | ArchUnit | PlantUML の設計図から依存関係の検証規則を生成し、実装を検査する | 構造 |
 | Amazon S3 / ShardStore | 実行可能な参照モデルと実装を比較し、振る舞い・障害時の整合性・並行処理を検証する | 振る舞い |
-| Spring Modulith | 同じアプリケーションモデルを制約の検証と設計資料の生成に使う | 構造。DISC-B にも関係する |
+| Spring Modulith | 同じアプリケーションモデルを制約の検証と設計資料の生成に使う | 構造。DISC-2 ビューの自動生成にも関係する |
 
 ## 未決定の論点
 

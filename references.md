@@ -86,4 +86,4 @@ arXiv の資料は研究報告として扱う。プロジェクト規則の違�
 - [StrictDoc User Guide](https://strictdoc.readthedocs.io/en/latest/latest/docs/strictdoc_01_user_guide.sdoc.html) — UID の接頭辞と連番の例、機械的な追跡に使う MID との用途の違いを確認する。
 - [GitHub Docs のサブ Issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/browsing-sub-issues) — 親子間を双方向に参照できる階層の例である。
 
-`DISC-A` の形式は Plumbline で論点を識別するための命名規則である。この書式は各標準・製品の必須要件に含まれない。
+`DISC-1` の形式は Plumbline で論点を識別するための命名規則である。この書式は各標準・製品の必須要件に含まれない。

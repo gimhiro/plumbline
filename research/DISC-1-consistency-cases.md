@@ -1,6 +1,6 @@
 # DISC-1 整合性保証の事例調査
 
-[全体](../README.md) ・ [DISC-1 整合性保証](DISC-1-consistency.md) ・ [参考資料](../references.md)
+[全体](../README.md) ・ [DISC-1 整合性保証](../discussions/3-internal-representation/DISC-1-consistency.md) ・ [参考資料](references.md)
 
 ## 既存の事例
 
@@ -13,7 +13,7 @@
 
 論文で確認した事例の現状は確認していない。
 
-資料とソースコードで確認した内容には出典を付ける。「推測」と書いた項目は調査担当の解釈であり、資料には記載がない。検証対象と保証の強さへの分類も、調査担当が DISC-1 整合性保証の[検証対象](DISC-1-consistency.md#検証対象)と[保証の強さの区分](DISC-1-consistency.md#保証の強さの区分)を当てはめたものである。
+資料とソースコードで確認した内容には出典を付ける。「推測」と書いた項目は調査担当の解釈であり、資料には記載がない。検証対象と保証の強さへの分類も、調査担当が DISC-1 整合性保証の[検証対象](../discussions/3-internal-representation/DISC-1-consistency.md#検証対象)と[保証の強さの区分](../discussions/3-internal-representation/DISC-1-consistency.md#保証の強さの区分)を当てはめたものである。
 
 ### 比較
 

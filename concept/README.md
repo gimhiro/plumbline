@@ -1,6 +1,22 @@
-# 背景・課題と目標状態
+# 概要 ｜ 背景・課題と目標状態
 
-[全体](../README.md) ・ 次へ [用語とプロダクトモデル](model.md) ・ [ロールごとの利用場面](roles.md)
+[全体](../README.md) ・ [用語とプロダクトモデル](model.md) ・ [ロールごとの利用場面](roles.md)
+
+## 読む順番
+
+`concept/` には Plumbline の現在地を書く。「案」「未決定」と記した箇所は検討中である。
+
+| 順番 | 文書 | 内容 | 状態 |
+|---|---|---|---|
+| 1 | この文書 | 背景、課題、目標状態、対象範囲 | – |
+| 2 | [概念モデルと用語](model.md) | 五つの要素、四つの大課題の入出力、用語 | – |
+| 3 | [ロールごとに必要な情報](roles.md) | PO・開発者・AI Agent が使う場面、変更の可否 | – |
+| 4 | [① 要望・制約の特定](1-requirements.md) | 入出力と解決する問題 | 未着手 |
+| 5 | [② 実現](2-realization.md) | 入出力と解決する問題 | 未着手 |
+| 6 | [③ 共通内部表現の構築](3-internal-representation/README.md) | 情報の持ち方と結び方。続きは[コードからの抽出](3-internal-representation/source-extraction.md) | 検討中 |
+| 7 | [④ ビュー生成](4-view-generation/README.md) | ビューの定義と成形の方法。続きは[文書の構成方法](4-view-generation/documents.md) | 検討中 |
+
+案の経緯は[議論](../discussions/README.md)に、調べた事例と出典は[調査資料](../research/README.md)にある。
 
 ## AI による変更の説明責任
 

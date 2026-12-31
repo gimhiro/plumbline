@@ -1,6 +1,6 @@
 # 一つの返金条件を四通りに表示する例
 
-[全体](../README.md) ・ [文書の構成方法](../concept/documents.md) ・ [元の可否表と Agent 入力](refund.md)
+[全体](../README.md) ・ [文書の構成方法](../concept/4-view-generation/documents.md) ・ [元の可否表と Agent 入力](refund.md)
 
 [返金の例](refund.md) と同じ架空の版を使い、手作業で作成した見本である。追加した文書名と案件名も架空であり、実際の会計処理や生成結果とは関係しない。
 

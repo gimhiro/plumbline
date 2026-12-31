@@ -7,11 +7,12 @@ Plumbline は、人の意思から実装・検証までを追跡できる共通�
 ## 文書の構成
 
 - 目的、概念モデルの図、各部分の詳しい文書へのリンク: `README.md`
-- 背景、概念モデルと用語、ロール、文書の構成方法、確認済みの方針: `concept/`
-- 論点ごとの問い、考え、結論の案、未決定の点: `discussions/`
-- 論点ごとの事例調査: `discussions/` の `-cases.md` で終わる文書
+- 現在地: `concept/`。読む順番は `concept/README.md` にある。背景・概念モデル・ロールに続けて、四つの大課題を番号順に置く
+- 論点ごとの問い、考え、案、未決定の点: `discussions/<大課題>/`
+- 事例調査、標準の文書一覧、出典: `research/`
 - 具体例: `examples/`
-- 出典: `references.md`
+
+議論で決まった内容は `concept/` に書き、案と経緯は `discussions/` に残す。作業に関係する大課題の文書だけを読む。
 
 ## ID の規則
 
@@ -25,7 +26,7 @@ ID は `種類名-連番` の形式で、文書・報告・PR では必ず「ID 
 
 | 種類名 | 種類 | 例 |
 |---|---|---|
-| `DISC` | 論点 | [DISC-1 整合性保証](discussions/DISC-1-consistency.md) |
+| `DISC` | 論点 | [DISC-1 整合性保証](discussions/3-internal-representation/DISC-1-consistency.md) |
 | `BIZREQ` | 業務要求 | [BIZREQ-1 過払い防止](examples/refund.md) |
 | `TECHREQ` | 技術要求 | [TECHREQ-1 決済 SDK からの分離](examples/refund.md) |
 

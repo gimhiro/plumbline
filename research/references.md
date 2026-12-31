@@ -1,8 +1,8 @@
 # 参考資料
 
-[全体](README.md) ・ [DISC-1 整合性保証の事例調査](discussions/DISC-1-consistency-cases.md) ・ [DISC-2 ビューの自動生成の事例調査](discussions/DISC-2-view-generation-cases.md)
+[全体](../README.md) ・ [DISC-1 整合性保証の事例調査](DISC-1-consistency-cases.md) ・ [DISC-2 ビューの自動生成の事例調査](DISC-2-view-generation-cases.md)
 
-[概念設計](concept/README.md) の背景に関する資料と、実装可能性を検証する資料を区別して整理した。標準で定義されている内容・実装例・経験報告・研究結果は区別する。リンク先の配布物は更新されるため、検証時に使用版を記録する。
+[概念設計](../concept/README.md) の背景に関する資料と、実装可能性を検証する資料を区別して整理した。標準で定義されている内容・実装例・経験報告・研究結果は区別する。リンク先の配布物は更新されるため、検証時に使用版を記録する。
 
 ## 概念設計に関する資料
 
@@ -12,20 +12,20 @@
 ### 共通内部表現の十分性と正規化
 
 - [NASA Software Engineering Handbook, Ver D — Bidirectional Traceability](https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695427/SWE-052%2B-%2BBidirectional%2BTraceability) — 一つの要求に複数の設計や試験が対応する場合と、由来の分からない設計を見つけた場合の扱いを参照する。
-- [W3C PROV-DM, §5.2](https://www.w3.org/TR/prov-dm/) — [共通内部表現の構築案](concept/internal-representation.md#何を照合し直すか)で版の改訂と判定に使った入力をたどる際の参考にした。
+- [W3C PROV-DM, §5.2](https://www.w3.org/TR/prov-dm/) — [共通内部表現の構築案](../concept/3-internal-representation/README.md#何を照合し直すか)で版の改訂と判定に使った入力をたどる際の参考にした。
 
 - [Nash, Segoufin, Vianu (2010) — Views and Queries: Determinacy and Rewriting](https://dbucsd.github.io/paperpdfs/2010_3.pdf) — 与えられた情報から問い合わせの答えが一意に定まるかと、その答えを特定の言語で計算できるかを区別する。情報を除外して差の有無を確認する方法の参考文献である。論文のデータベースビューと Plumbline のロール別ビューは対象が異なる。
 - [Clifton — Normalization](https://www.cs.purdue.edu/homes/clifton/cs348/Normalization.pdf) — 冗長な更新・情報を失わない分解・依存関係の保存を検討する資料である。要求と観測の独立性や意思決定の由来を識別する方法は Plumbline 側の課題である。
 
 ### ビューの定義
 
-[ビュー生成の方法](concept/view-generation.md)でビューの定義と個別のビューを区別する際に参照した。
+[ビュー生成の方法](../concept/4-view-generation/README.md)でビューの定義と個別のビューを区別する際に参照した。
 
 - [ISO/IEC/IEEE 42010:2022 の公開抜粋、3.7・3.8](https://cdn.standards.iteh.ai/samples/74393/fc7b7f103d8446a4b87a3261e31370d3/ISO-IEC-IEEE-42010-2022.pdf#page=10) — 関心を扱うためのビューの作成・解釈・利用の規則と、個別のビューを区別する定義を参照する。
 
 ### 文書の粒度と記載内容
 
-[標準の 4 つの粒度](concept/documents.md#標準の-4-つの粒度)の記載内容と境目を決める際に参照した。
+[標準の 4 つの粒度](../concept/4-view-generation/documents.md#標準の-4-つの粒度)の記載内容と境目を決める際に参照した。
 
 - [IPA 共通フレーム 2013 第3部の構成](https://www.ipa.go.jp/publish/qv6pgp000000107j-att/000062659.pdf#page=1) — 要件定義、システムとソフトウェアの要件定義・方式設計、ソフトウェア詳細設計を分ける区分を参照する。書籍の本文は読めていない。
 - [IPA ユーザのための要件定義ガイド 第2版 付録1](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=485) ／ [付録2](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=488) — 業務・システム・ソフトウェアの要件定義の目的と、基本設計を要件定義に対応させる例を参照する。
@@ -37,7 +37,7 @@
 
 ### 標準の文書一覧
 
-[標準の文書一覧](concept/document-list.md)の文書名、記載内容、使う条件を決める際に参照した。粒度と範囲への分類は Plumbline での整理である。
+[標準の文書一覧](document-list.md)の文書名、記載内容、使う条件を決める際に参照した。粒度と範囲への分類は Plumbline での整理である。
 
 - IPA ユーザのための要件定義ガイド 第2版の[要件定義の主要な作業](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=92) ／ [コード体系定義書](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=451) ／ [CRUD 図](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=455) — 業務フロー、業務用語集、機能一覧、データなどの成果物と記載項目を参照する。
 - IPA 機能要件の合意形成ガイドの[画面編](https://www.ipa.go.jp/archive/files/000004521.pdf#page=11) ／ [帳票編](https://www.ipa.go.jp/archive/files/000004505.pdf#page=60) — 画面に関する成果物の目的の違いと、業務フローを基に帳票の漏れを確認する例を参照する。
@@ -98,7 +98,7 @@
 
 ### ビューの自動生成の事例
 
-[DISC-2 ビューの自動生成の事例調査](discussions/DISC-2-view-generation-cases.md)で調べた事例の主な出典である。個別の出典は事例調査の文書に記載した。
+[DISC-2 ビューの自動生成の事例調査](DISC-2-view-generation-cases.md)で調べた事例の主な出典である。個別の出典は事例調査の文書に記載した。
 
 規則による生成:
 
@@ -155,4 +155,4 @@ arXiv の資料は研究報告として扱う。プロジェクト規則の違�
 - [StrictDoc User Guide](https://strictdoc.readthedocs.io/en/latest/latest/docs/strictdoc_01_user_guide.sdoc.html) — UID の接頭辞と連番の例、機械的な追跡に使う MID との用途の違いを確認する。
 - [GitHub Docs のサブ Issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/browsing-sub-issues) — 親子間を双方向に参照できる階層の例である。
 
-`DISC-1` の形式は Plumbline で論点を識別するための[命名規則](AGENTS.md#id-の規則)である。この書式は各標準・製品の必須要件に含まれない。
+`DISC-1` の形式は Plumbline で論点を識別するための[命名規則](../AGENTS.md#id-の規則)である。この書式は各標準・製品の必須要件に含まれない。

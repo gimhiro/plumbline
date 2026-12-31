@@ -1,6 +1,6 @@
 # DISC-2 ビューの自動生成の事例調査
 
-[全体](../README.md) ・ [DISC-2 ビューの自動生成](DISC-2-view-generation.md) ・ [参考資料](../references.md)
+[全体](../README.md) ・ [DISC-2 ビューの自動生成](../discussions/4-view-generation/DISC-2-view-generation.md) ・ [参考資料](references.md)
 
 ## 既存の事例
 

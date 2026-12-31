@@ -17,13 +17,11 @@
 - [Nash, Segoufin, Vianu (2010) — Views and Queries: Determinacy and Rewriting](https://dbucsd.github.io/paperpdfs/2010_3.pdf) — 与えられた情報から問い合わせの答えが一意に定まるかと、その答えを特定の言語で計算できるかを区別する。情報を除外して差の有無を確認する方法の参考文献である。論文のデータベースビューと Plumbline のロール別ビューは対象が異なる。
 - [Clifton — Normalization](https://www.cs.purdue.edu/homes/clifton/cs348/Normalization.pdf) — 冗長な更新・情報を失わない分解・依存関係の保存を検討する資料である。要求と観測の独立性や意思決定の由来を識別する方法は Plumbline 側の課題である。
 
-### ビューの定義と更新
+### ビューの定義
 
-[ビュー生成の案](concept/view-generation.md)で個別の設計判断を比較する際に参照した。
+[ビュー生成の方法](concept/view-generation.md)でビューの定義と個別のビューを区別する際に参照した。
 
 - [ISO/IEC/IEEE 42010:2022 の公開抜粋、3.7・3.8](https://cdn.standards.iteh.ai/samples/74393/fc7b7f103d8446a4b87a3261e31370d3/ISO-IEC-IEEE-42010-2022.pdf#page=10) — 関心を扱うためのビューの作成・解釈・利用の規則と、個別のビューを区別する定義を参照する。
-- [W3C SKOS Reference, §5 Lexical Labels・§6 Notations](https://www.w3.org/TR/skos-reference/) — 対象の識別と人が読む名称を区別する方法を参照する。同じ名称が異なる条件を指す場合の扱いは Plumbline 側で定める。
-- [Bazel Skyframe](https://bazel.build/reference/skyframe) — Incrementality の節で、再計算した結果が同じ場合に後続の処理を省く方法を参照する。Mapping to Bazel concepts の節で、ファイルの一覧への依存の扱いを参照する。
 
 ### 試作と事前設計
 

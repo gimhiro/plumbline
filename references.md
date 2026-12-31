@@ -35,6 +35,21 @@
 - [ISO/IEC/IEEE 29148:2018 の公開抜粋、第8章・第9章の目次](https://cdn.standards.iteh.ai/samples/72089/d67a2360308046938cad282e229a39ca/ISO-IEC-IEEE-29148-2018.pdf#page=4) — 事業・利害関係者・システム・ソフトウェアの要求仕様の区分と項目を参照する。有料の全文は読めていない。
 - [IEEE Computer Society SWEBOK Guide V4.0 第3章 2節](https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf#page=87) — アーキテクチャ設計・上位設計・詳細設計の区分と、段階の境界が厳密に決まらないという説明を参照する。
 
+### 標準の文書一覧
+
+[標準の文書一覧](concept/document-list.md)の文書名、記載内容、使う条件を決める際に参照した。粒度と範囲への分類は Plumbline での整理である。
+
+- IPA ユーザのための要件定義ガイド 第2版の[要件定義の主要な作業](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=92) ／ [コード体系定義書](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=451) ／ [CRUD 図](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=455) — 業務フロー、業務用語集、機能一覧、データなどの成果物と記載項目を参照する。
+- IPA 機能要件の合意形成ガイドの[画面編](https://www.ipa.go.jp/archive/files/000004521.pdf#page=11) ／ [帳票編](https://www.ipa.go.jp/archive/files/000004505.pdf#page=60) — 画面に関する成果物の目的の違いと、業務フローを基に帳票の漏れを確認する例を参照する。
+- [IPA 状態遷移図と状態遷移表の説明](https://www.ipa.go.jp/archive/files/000005148.pdf#page=22) — 図と表で確認しやすい内容の違いを参照する。
+- [IPA 非機能要求グレードの対象範囲](https://www.ipa.go.jp/publish/qv6pgp000000a6t8-att/000085749.pdf#page=70) — システム基盤に関する非機能要求の分類と、対象外の品質を参照する。
+- デジタル庁 標準ガイドライン実践ガイドブックの[試験と設計成果物の対応](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/ae9a37b7/20250619_resources_standard_guidelines_guideline_05.pdf#page=335) ／ [移行の種類](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/ae9a37b7/20250619_resources_standard_guidelines_guideline_05.pdf#page=359) ／ [マニュアルの違い](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/ae9a37b7/20250619_resources_standard_guidelines_guideline_05.pdf#page=365) — 試験の段階ごとの確認観点、移行の区分、業務マニュアルと操作マニュアルの対象を参照する。
+- [JSTQB Foundation Level シラバス 1.4.3](https://www.jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf#page=21) — 試験の活動ごとの成果物を参照する。
+- arc42 の[実行時の振る舞い](https://docs.arc42.org/section-6/) ／ [配置](https://docs.arc42.org/section-7/) ／ [共通事項](https://docs.arc42.org/section-8/) — 構成要素の連携、実行環境への配置、共通の規則を分けて説明する構成を参照する。
+- [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) — 脅威モデルで扱うデータの流れと信頼の境界を参照する。
+- GOV.UK Service Manual の[ユーザーストーリー](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories) ／ [利用体験の流れ図](https://www.gov.uk/service-manual/user-research/creating-an-experience-map) — 受入条件の使い方と、利用者の行動・考え・感情を時間に沿って示す方法を参照する。
+- [Google SRE の提供前の確認表](https://sre.google/sre-book/launch-checklist/) — 容量、障害時の動作、監視などの確認項目を参照する。
+
 ### 試作と事前設計
 
 - [GOV.UK Service Manual — Making prototypes](https://www.gov.uk/service-manual/design/making-prototypes) — 早期に複数案を試作する目的と本番での利用を判断する条件を区別して検討する。

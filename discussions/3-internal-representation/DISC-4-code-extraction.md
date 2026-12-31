@@ -52,7 +52,7 @@
 
 ## 断片の種類の案
 
-次の分け方は案である。共通内部表現の[種類](DISC-3-representation-units.md#何を一件とするか)は増やさず、「対象」と「実装」の中を分ける。画面と API の区切り方だけは[決まっている](../../concept/3-internal-representation/source-extraction.md#画面と-api-の区切り方)。
+次の分け方は案である。共通内部表現の[種類](DISC-3-representation-units.md#一件の単位)は増やさず、「対象」と「実装」の中を分ける。画面と API の区切り方だけは[決まっている](../../concept/3-internal-representation/source-extraction.md#画面と-api-の区切り方)。
 
 対象は、名前と識別子を持ち、版をまたいで同じものとして扱う単位である。名前と識別子を得る方法は[コードから取れない情報](DISC-3-representation-units.md#コードから取れない情報)と [ID の発行と引き継ぎ](DISC-3-representation-units.md#id-の発行と引き継ぎ)に示す。
 

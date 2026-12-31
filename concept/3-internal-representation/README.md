@@ -75,13 +75,13 @@
 
 以下の点は未決定である。
 
-- 情報を分ける種類と、一件の単位は、[一件の単位](../../discussions/3-internal-representation/DISC-3-representation-units.md#何を一件とするか)で検討する。この検討には、対象の種類の一覧と、機能・画面・API 以外の種類の区切り方を含む。
+- 情報を分ける種類と、一件の単位は、[一件の単位](../../discussions/3-internal-representation/DISC-3-representation-units.md#一件の単位)で検討する。この検討には、対象の種類の一覧と、機能・画面・API 以外の種類の区切り方を含む。
 - 対象同士の関係を表す方法は、[対象同士の関係](../../discussions/3-internal-representation/DISC-3-representation-units.md#対象同士の関係)で検討する。
 - 対象と実装の対応に、その対応が成り立つ条件を付ける方法は、[対応の適用条件](../../discussions/3-internal-representation/DISC-3-representation-units.md#対応の適用条件)で検討する。
 - ID を発行する方法と、対象が変わったときに ID を引き継ぐ方法は、[ID の発行と引き継ぎ](../../discussions/3-internal-representation/DISC-3-representation-units.md#id-の発行と引き継ぎ)で検討する。
-- 期待、実装、観測を対応付ける手掛かりと、照合から除外する箇所の扱いは、[対応付けの手掛かり](../../discussions/3-internal-representation/DISC-3-representation-units.md#何を手掛かりに結ぶか)で検討する。
-- 4 つの粒度の内容と参照関係をそろえる方法は、[4 つの粒度の内容と参照関係](../../discussions/3-internal-representation/DISC-3-representation-units.md#4-つの粒度をそろえる)で検討する。
-- 変更後に再び照合する範囲は、[変更後の再照合の範囲](../../discussions/3-internal-representation/DISC-3-representation-units.md#何を照合し直すか)で検討する。
+- 期待、実装、観測を対応付ける手掛かりと、照合から除外する箇所の扱いは、[対応付けの手掛かり](../../discussions/3-internal-representation/DISC-3-representation-units.md#対応付けの手掛かり)で検討する。
+- 4 つの粒度の内容と参照関係をそろえる方法は、[4 つの粒度の内容と参照関係](../../discussions/3-internal-representation/DISC-3-representation-units.md#4-つの粒度の内容と参照関係)で検討する。
+- 変更後に再び照合する範囲は、[変更後の再照合の範囲](../../discussions/3-internal-representation/DISC-3-representation-units.md#変更後の再照合の範囲)で検討する。
 - 変更後に以前の観測を使用するかどうかは、[判断を要する点](../../discussions/3-internal-representation/DISC-1-consistency.md#判断を要する点)で検討する。
 - 照合から除外した箇所の用途が変わったことを検出する方法は、[判断を要する点](../../discussions/3-internal-representation/DISC-1-consistency.md#判断を要する点)で検討する。
 - 設計書をまとめる中心を画面と機能のどちらにするかは、[判断を要する点](../../discussions/3-internal-representation/DISC-3-representation-units.md#判断を要する点)で検討する。

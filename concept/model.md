@@ -66,7 +66,7 @@ flowchart TD
 
 ## 共通内部表現の条件
 
-[共通内部表現の構築案](3-internal-representation/README.md)は期待と実装を結ぶ単位を示す。[サンプルプロジェクトでの検証](3-internal-representation/README.md#サンプルプロジェクトでの検証)では、判定閾値を例に変更後に照合し直す範囲を示す。
+[共通内部表現の構築](3-internal-representation/README.md)は期待と実装を結ぶ単位を示す。[サンプルプロジェクトでの検証](../discussions/3-internal-representation/DISC-1-consistency.md#サンプルプロジェクトでの検証)では、判定閾値を例に変更後に照合し直す範囲を示す。
 
 | 条件 | 判定の基準 |
 |---|---|

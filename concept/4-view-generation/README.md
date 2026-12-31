@@ -1,6 +1,6 @@
 # ビュー生成の方法
 
-[全体](../../README.md) ・ [概念モデルと用語](../model.md) ・ [文書の構成方法](documents.md) ・ [共通内部表現の構築案](../3-internal-representation/README.md) ・ [コードからの抽出](../3-internal-representation/source-extraction.md) ・ [DISC-2 ビューの自動生成](../../discussions/4-view-generation/DISC-2-view-generation.md)
+[全体](../../README.md) ・ [概念モデルと用語](../model.md) ・ [文書の構成方法](documents.md) ・ [共通内部表現の構築](../3-internal-representation/README.md) ・ [コードからの抽出](../3-internal-representation/source-extraction.md) ・ [DISC-2 ビューの自動生成](../../discussions/4-view-generation/DISC-2-view-generation.md)
 
 **ビューごとに載せる内容を定義し、ソースコードを含むデータからプログラムで成形する。** ビューに載る内容はすべて対象版の[共通内部表現 M](../model.md)から取り出す。
 
@@ -72,7 +72,7 @@
 
 隣り合う粒度の項目は互いに参照する。読み手は詳細設計の比較式からシステム要件の条件へ上がることも、逆にたどることもできる。一つの項目が複数の項目に対応してもよい。
 
-プログラムは元のデータにない要件や理由を補えない。4 つの粒度の内容と参照関係は[共通内部表現の側にそろえておく](../3-internal-representation/README.md#4-つの粒度をそろえる)。
+プログラムは元のデータにない要件や理由を補えない。4 つの粒度の内容と参照関係は[共通内部表現の側にそろえておく](../../discussions/3-internal-representation/DISC-1-consistency.md#4-つの粒度をそろえる)。
 
 ## 機能別と関心別の文書
 

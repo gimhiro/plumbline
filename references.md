@@ -7,7 +7,7 @@
 ## 概念設計に関する資料
 
 - [IPA ユーザのための要件定義ガイド 第2版](https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/youkenteigi20190912.html) — [業務フローと例外](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=399) と [個々の業務処理の詳細](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=406) を区別する方法を確認する。範囲・抽出条件・詳細度を検討する際に参照する。
-- [ISO/IEC/IEEE 42010:2022 公開概要](https://www.iso.org/standard/74393.html) — アーキテクチャ記述・ビューポイント・記述に使う手法やツールの関係を検討する。Plumbline の標準構成は検討案であり、規格への適合を主張しない。
+- [ISO/IEC/IEEE 42010:2022 公開概要](https://www.iso.org/standard/74393.html) — アーキテクチャ記述・ビューポイント・記述に使う手法やツールの関係を検討する。Plumbline の標準の構成は規格への適合を主張しない。
 
 ### 共通内部表現の十分性と正規化
 
@@ -22,6 +22,18 @@
 [ビュー生成の方法](concept/view-generation.md)でビューの定義と個別のビューを区別する際に参照した。
 
 - [ISO/IEC/IEEE 42010:2022 の公開抜粋、3.7・3.8](https://cdn.standards.iteh.ai/samples/74393/fc7b7f103d8446a4b87a3261e31370d3/ISO-IEC-IEEE-42010-2022.pdf#page=10) — 関心を扱うためのビューの作成・解釈・利用の規則と、個別のビューを区別する定義を参照する。
+
+### 文書の粒度と記載内容
+
+[標準の 4 つの粒度](concept/documents.md#標準の-4-つの粒度)の記載内容と境目を決める際に参照した。
+
+- [IPA 共通フレーム 2013 第3部の構成](https://www.ipa.go.jp/publish/qv6pgp000000107j-att/000062659.pdf#page=1) — 要件定義、システムとソフトウェアの要件定義・方式設計、ソフトウェア詳細設計を分ける区分を参照する。書籍の本文は読めていない。
+- [IPA ユーザのための要件定義ガイド 第2版 付録1](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=485) ／ [付録2](https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf#page=488) — 業務・システム・ソフトウェアの要件定義の目的と、基本設計を要件定義に対応させる例を参照する。
+- [IPA ソフトウェア開発分析データ集 2020 表 A5-1-1](https://www.ipa.go.jp/digital/software-survey/metrics/ug65p90000001iu7-att/000085879.pdf#page=193) — 基本設計を方式設計に対応させる例を参照する。共通フレーム 2007 との対応表である。
+- [IPA モデル契約におけるフェーズの分類と契約類型](https://www.ipa.go.jp/digital/model/ug65p90000001ljh-att/20250424-kouen.pdf#page=60) — 外部設計と内部設計の呼び方を参照する。
+- デジタル庁 標準ガイドライン実践ガイドブックの[第3編第5章 要件定義の全体像](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/ae9a37b7/20250619_resources_standard_guidelines_guideline_05.pdf#page=196) ／ [第3編第7章 表 7-5](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/ae9a37b7/20250619_resources_standard_guidelines_guideline_05.pdf#page=321) — 業務要件・機能要件・非機能要件の区分と、基本設計書の構成例を参照する。
+- [ISO/IEC/IEEE 29148:2018 の公開抜粋、第8章・第9章の目次](https://cdn.standards.iteh.ai/samples/72089/d67a2360308046938cad282e229a39ca/ISO-IEC-IEEE-29148-2018.pdf#page=4) — 事業・利害関係者・システム・ソフトウェアの要求仕様の区分と項目を参照する。有料の全文は読めていない。
+- [IEEE Computer Society SWEBOK Guide V4.0 第3章 2節](https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf#page=87) — アーキテクチャ設計・上位設計・詳細設計の区分と、段階の境界が厳密に決まらないという説明を参照する。
 
 ### 試作と事前設計
 

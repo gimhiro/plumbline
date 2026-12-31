@@ -1,6 +1,6 @@
 # 参考資料
 
-[概要](README.md) ・ [議論の現状](REVIEW.md)
+[全体](README.md) ・ [DISC-1 整合性保証の事例調査](discussions/DISC-1-consistency-cases.md) ・ [DISC-2 ビューの自動生成の事例調査](discussions/DISC-2-view-generation-cases.md)
 
 [概念設計](concept/README.md) の背景に関する資料と、実装可能性を検証する資料を区別して整理した。標準で定義されている内容・実装例・経験報告・研究結果は区別する。リンク先の配布物は更新されるため、検証時に使用版を記録する。
 
@@ -62,7 +62,7 @@
 
 ### ビューの自動生成の事例
 
-[DISC-2 ビューの自動生成](discussions/DISC-2-view-generation.md)で調べた事例の主な出典である。個別の出典は論点の文書に記載した。
+[DISC-2 ビューの自動生成の事例調査](discussions/DISC-2-view-generation-cases.md)で調べた事例の主な出典である。個別の出典は事例調査の文書に記載した。
 
 規則による生成:
 
@@ -119,4 +119,4 @@ arXiv の資料は研究報告として扱う。プロジェクト規則の違�
 - [StrictDoc User Guide](https://strictdoc.readthedocs.io/en/latest/latest/docs/strictdoc_01_user_guide.sdoc.html) — UID の接頭辞と連番の例、機械的な追跡に使う MID との用途の違いを確認する。
 - [GitHub Docs のサブ Issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/browsing-sub-issues) — 親子間を双方向に参照できる階層の例である。
 
-`DISC-1` の形式は Plumbline で論点を識別するための命名規則である。この書式は各標準・製品の必須要件に含まれない。
+`DISC-1` の形式は Plumbline で論点を識別するための[命名規則](AGENTS.md#id-の規則)である。この書式は各標準・製品の必須要件に含まれない。

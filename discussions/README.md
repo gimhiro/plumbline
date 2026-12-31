@@ -1,8 +1,8 @@
 # 議論
 
-[全体](../README.md) ・ [現在地の概要](../concept/README.md)
+[全体](../README.md) ・ [現在の議論状態の概要](../concept/README.md)
 
-論点ごとの問い、考え、案、未決定の点を大課題ごとに置く。決まった内容は [`concept/`](../concept/README.md) に書く。
+`discussions/` には、論点ごとの問題、考え、案、未決定の点を、大課題ごとに分けて記載する。決定した内容は [`concept/`](../concept/README.md) に記載する。次の表に、大課題ごとの論点の文書を示す。
 
 | 大課題 | 論点 |
 |---|---|

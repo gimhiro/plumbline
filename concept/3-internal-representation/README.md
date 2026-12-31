@@ -1,6 +1,6 @@
 # 共通内部表現の構築
 
-[全体](../../README.md) ・ [概念モデルと用語](../model.md) ・ [コードからの抽出](source-extraction.md) ・ [DISC-1 整合性保証](../../discussions/3-internal-representation/DISC-1-consistency.md)
+[全体](../../README.md) ・ [概念モデルと用語](../model.md) ・ [コードからの抽出](source-extraction.md) ・ [DISC-1 整合性保証](../../discussions/3-internal-representation/DISC-1-consistency.md) ・ [DISC-3 共通内部表現の単位と対応付け](../../discussions/3-internal-representation/DISC-3-representation-units.md) ・ [DISC-4 コードからの自動抽出](../../discussions/3-internal-representation/DISC-4-code-extraction.md)
 
 サンプルプロジェクトは構築済みの麻雀の学習アプリであり、[既存の製品に導入する場合](#既存の製品に導入する場合)の例として使う。選んだ手と AI の第一候補の推定価値の差を「推定損失」と呼ぶ。振り返りの対象にする損失の下限が[判定閾値](../../discussions/3-internal-representation/DISC-1-consistency.md#サンプルプロジェクトでの検証)である。
 
@@ -53,11 +53,11 @@ PO が顧客に「回線が戻れば報告は自動で送信される」と説�
 
 情報は①と②、試験や運用で生まれる。③はそれを機械で取り込み、抽出と照合を行う。[③と④に人が書く項目はない](../model.md#四つの処理と入出力)。
 
-情報ごとの生まれる場面と取得方法は決まっていない。[情報が生まれる場面と取得方法](../../discussions/3-internal-representation/DISC-1-consistency.md#情報が生まれる場面と取得方法)で検討する。
+情報ごとの生まれる場面と取得方法は決まっていない。[情報が生まれる場面と取得方法](../../discussions/3-internal-representation/DISC-3-representation-units.md#情報が生まれる場面と取得方法)で検討する。
 
 ### コードから取れない情報
 
-コードから取れない情報は②で保持する。保持する情報の一覧、形式、置き場所は決まっていない。[コードから取れない情報](../../discussions/3-internal-representation/DISC-1-consistency.md#コードから取れない情報)で検討する。
+コードから取れない情報は②で保持する。保持する情報の一覧、形式、置き場所は決まっていない。[コードから取れない情報](../../discussions/3-internal-representation/DISC-3-representation-units.md#コードから取れない情報)で検討する。
 
 ### 既存の製品に導入する場合
 
@@ -71,13 +71,13 @@ PO が顧客に「回線が戻れば報告は自動で送信される」と説�
 
 次の点は決まっていない。
 
-- 情報をどの種類に分け、何を一件とするか。[何を一件とするか](../../discussions/3-internal-representation/DISC-1-consistency.md#何を一件とするか)で検討する。対象の種類の一覧と、機能・画面・API のほかの種類の区切り方も含む。
-- 対象同士の関係をどう表すか。[対象同士の関係](../../discussions/3-internal-representation/DISC-1-consistency.md#対象同士の関係)で検討する。
-- 対象と実装の対応に、成り立つ条件をどう持たせるか。[対応の適用条件](../../discussions/3-internal-representation/DISC-1-consistency.md#対応の適用条件)で検討する。
-- ID をどう発行し、対象が変わったときにどう引き継ぐか。[ID の発行と引き継ぎ](../../discussions/3-internal-representation/DISC-1-consistency.md#id-の発行と引き継ぎ)で検討する。
-- 期待、実装、観測を何を手掛かりに結び、照合から外す箇所をどう扱うか。[何を手掛かりに結ぶか](../../discussions/3-internal-representation/DISC-1-consistency.md#何を手掛かりに結ぶか)で検討する。
-- 4 つの粒度の内容と参照関係をどうそろえるか。[4 つの粒度をそろえる](../../discussions/3-internal-representation/DISC-1-consistency.md#4-つの粒度をそろえる)で検討する。
-- 変更後に何を照合し直すか。[何を照合し直すか](../../discussions/3-internal-representation/DISC-1-consistency.md#何を照合し直すか)で検討する。
+- 情報をどの種類に分け、何を一件とするか。[何を一件とするか](../../discussions/3-internal-representation/DISC-3-representation-units.md#何を一件とするか)で検討する。対象の種類の一覧と、機能・画面・API のほかの種類の区切り方も含む。
+- 対象同士の関係をどう表すか。[対象同士の関係](../../discussions/3-internal-representation/DISC-3-representation-units.md#対象同士の関係)で検討する。
+- 対象と実装の対応に、成り立つ条件をどう持たせるか。[対応の適用条件](../../discussions/3-internal-representation/DISC-3-representation-units.md#対応の適用条件)で検討する。
+- ID をどう発行し、対象が変わったときにどう引き継ぐか。[ID の発行と引き継ぎ](../../discussions/3-internal-representation/DISC-3-representation-units.md#id-の発行と引き継ぎ)で検討する。
+- 期待、実装、観測を何を手掛かりに結び、照合から外す箇所をどう扱うか。[何を手掛かりに結ぶか](../../discussions/3-internal-representation/DISC-3-representation-units.md#何を手掛かりに結ぶか)で検討する。
+- 4 つの粒度の内容と参照関係をどうそろえるか。[4 つの粒度をそろえる](../../discussions/3-internal-representation/DISC-3-representation-units.md#4-つの粒度をそろえる)で検討する。
+- 変更後に何を照合し直すか。[何を照合し直すか](../../discussions/3-internal-representation/DISC-3-representation-units.md#何を照合し直すか)で検討する。
 - 変更後に以前の観測を使うか。[判断を要する点](../../discussions/3-internal-representation/DISC-1-consistency.md#判断を要する点)で検討する。
 - 照合から外した箇所の用途が変わったことをどう検出するか。[判断を要する点](../../discussions/3-internal-representation/DISC-1-consistency.md#判断を要する点)で検討する。
-- 設計書をまとめる中心を画面と機能のどちらにするか。[判断を要する点](../../discussions/3-internal-representation/DISC-1-consistency.md#判断を要する点)で検討する。
+- 設計書をまとめる中心を画面と機能のどちらにするか。[判断を要する点](../../discussions/3-internal-representation/DISC-3-representation-units.md#判断を要する点)で検討する。

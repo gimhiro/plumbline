@@ -1,6 +1,6 @@
 # コードからの抽出
 
-[全体](../../README.md) ・ [概念モデルと用語](../model.md) ・ [共通内部表現の構築](README.md) ・ [ビュー生成の方法](../4-view-generation/README.md) ・ [DISC-1 整合性保証](../../discussions/3-internal-representation/DISC-1-consistency.md)
+[全体](../../README.md) ・ [概念モデルと用語](../model.md) ・ [共通内部表現の構築](README.md) ・ [ビュー生成の方法](../4-view-generation/README.md) ・ [DISC-1 整合性保証](../../discussions/3-internal-representation/DISC-1-consistency.md) ・ [DISC-3 共通内部表現の単位と対応付け](../../discussions/3-internal-representation/DISC-3-representation-units.md) ・ [DISC-4 コードからの自動抽出](../../discussions/3-internal-representation/DISC-4-code-extraction.md)
 
 **ソースコードからプログラムで情報を取り出し、[共通内部表現](README.md)に入れる。** 取り出した一件を「断片」と呼ぶ。返金の経路の登録、返金額の入力欄、確定ボタンから呼ぶ処理はそれぞれ一つの断片になる。
 
@@ -12,11 +12,11 @@
 
 | 記号 | 決めること | 状態 |
 |---|---|---|
-| a | 断片の種類 | [案](../../discussions/3-internal-representation/DISC-1-consistency.md#断片の種類の案)がある |
-| b | 一件の数え方と断片どうしの関係 | [画面と API の区切り方](#画面と-api-の区切り方)は決まった。[確かめた範囲](../../discussions/3-internal-representation/DISC-1-consistency.md#画面と-api-の区切り方の確認)は一部に限る |
-| c | 断片ごとの項目 | 最初に作るビューに使う項目の[案](../../discussions/3-internal-representation/DISC-1-consistency.md#断片の種類の案)がある |
-| d | 項目ごとの導出方法。コードのどこからどの規則で取るか | [決定論で取ること](#決定論での抽出)と[決まらない箇所の扱い](#静的解析で決まらない箇所)は決まった。[画面遷移の規則](../../discussions/3-internal-representation/DISC-1-consistency.md#画面遷移の導出の案)は案がある。[抽出の漏れを検出する方法](#抽出の漏れ)は未決定 |
-| e | コードから導出できない情報は何か。どの単位でいつ生まれ、共通内部表現の何として保持するか | ②で保持することは決まった。情報の一覧は[案](../../discussions/3-internal-representation/DISC-1-consistency.md#コードから取れない情報)がある。置き場所と形式は未決定 |
+| a | 断片の種類 | [案](../../discussions/3-internal-representation/DISC-4-code-extraction.md#断片の種類の案)がある |
+| b | 一件の数え方と断片どうしの関係 | [画面と API の区切り方](#画面と-api-の区切り方)は決まった。[確かめた範囲](../../discussions/3-internal-representation/DISC-4-code-extraction.md#画面と-api-の区切り方の確認)は一部に限る |
+| c | 断片ごとの項目 | 最初に作るビューに使う項目の[案](../../discussions/3-internal-representation/DISC-4-code-extraction.md#断片の種類の案)がある |
+| d | 項目ごとの導出方法。コードのどこからどの規則で取るか | [決定論で取ること](#決定論での抽出)と[決まらない箇所の扱い](#静的解析で決まらない箇所)は決まった。[画面遷移の規則](../../discussions/3-internal-representation/DISC-4-code-extraction.md#画面遷移の導出の案)は案がある。[抽出の漏れを検出する方法](#抽出の漏れ)は未決定 |
+| e | コードから導出できない情報は何か。どの単位でいつ生まれ、共通内部表現の何として保持するか | ②で保持することは決まった。情報の一覧は[案](../../discussions/3-internal-representation/DISC-3-representation-units.md#コードから取れない情報)がある。置き場所と形式は未決定 |
 
 c から e の違いを画面遷移で示す。操作の断片に「イベント、実行できる条件、呼び出し先」を持たせるかどうかは c に当たる。到着画面を、遷移を呼ぶ箇所の引数から取るか、変化した後の状態から求めるかは d に当たる。「返金入力画面」という名前と区切りがコードにないので、②で何として保持するかは e に当たる。
 
@@ -56,7 +56,7 @@ AI の判断が抽出や照合に入ると、前の版との差がコードの�
 
 ### 抽出の漏れ
 
-**未決定**　項目や入口があること自体を見落とした場合に、漏れを検出する方法は決まっていない。[抽出の漏れ](../../discussions/3-internal-representation/DISC-1-consistency.md#抽出の漏れ)で検討する。
+**未決定**　項目や入口があること自体を見落とした場合に、漏れを検出する方法は決まっていない。[抽出の漏れ](../../discussions/3-internal-representation/DISC-4-code-extraction.md#抽出の漏れ)で検討する。
 
 ## 画面と API の区切り方
 
@@ -80,7 +80,7 @@ AI の判断が抽出や照合に入ると、前の版との差がコードの�
 
 パスの登録を数えるだけでは画面一覧を作れない。二つ目の例では、パスを変える処理を集めるだけでは画面遷移も漏れる。
 
-ID は報告などに使われると容易に変えられない。このため、変わりやすいコード上の名前や URL を ID に含めない。発行の方法と、対象が分かれたときの扱いは[ID の発行と引き継ぎ](../../discussions/3-internal-representation/DISC-1-consistency.md#id-の発行と引き継ぎ)に案を示す。
+ID は報告などに使われると容易に変えられない。このため、変わりやすいコード上の名前や URL を ID に含めない。発行の方法と、対象が分かれたときの扱いは[ID の発行と引き継ぎ](../../discussions/3-internal-representation/DISC-3-representation-units.md#id-の発行と引き継ぎ)に案を示す。
 
 **決定**　ID は製品ごとに発行する。二つの製品が同じ認証基盤を使う場合は、それぞれの製品が別の ID で持ってよい。
 
@@ -118,7 +118,7 @@ ID は報告などに使われると容易に変えられない。このため�
 
 **決定**　コードから作る設計書は、稼働中の状態を表す。設計書が実際のシステムを表している保証がないことが、Plumbline の出発点だからである。
 
-稼働中の状態と一致することを示す記録を得る方法は決まっていない。[設計書が表す状態と実行環境](../../discussions/3-internal-representation/DISC-1-consistency.md#設計書が表す状態と実行環境)で検討する。
+稼働中の状態と一致することを示す記録を得る方法は決まっていない。[設計書が表す状態と実行環境](../../discussions/3-internal-representation/DISC-4-code-extraction.md#設計書が表す状態と実行環境)で検討する。
 
 **決定**　設計書に載せる実行環境は、代表の環境を一つ選ぶ。ほかの環境との差をまとめたビューを標準で用意し、環境専用のビューは案件ごとに足せるようにする。環境の差には意図があるはずなので、差を見て確かめられるようにするためである。
 

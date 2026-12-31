@@ -12,7 +12,7 @@
 ### 共通内部表現の十分性と正規化
 
 - [NASA Software Engineering Handbook, Ver D — Bidirectional Traceability](https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695427/SWE-052%2B-%2BBidirectional%2BTraceability) — 一つの要求に複数の設計や試験が対応する場合と、由来の分からない設計を見つけた場合の扱いを参照する。
-- [W3C PROV-DM, §5.2](https://www.w3.org/TR/prov-dm/) — [DISC-1 整合性保証](../discussions/3-internal-representation/DISC-1-consistency.md#何を照合し直すか)で版の改訂と判定に使った入力をたどる際の参考にした。
+- [W3C PROV-DM, §5.2](https://www.w3.org/TR/prov-dm/) — [DISC-3 共通内部表現の単位と対応付け](../discussions/3-internal-representation/DISC-3-representation-units.md#何を照合し直すか)で版の改訂と判定に使った入力をたどる際の参考にした。
 
 - [Nash, Segoufin, Vianu (2010) — Views and Queries: Determinacy and Rewriting](https://dbucsd.github.io/paperpdfs/2010_3.pdf) — 与えられた情報から問い合わせの答えが一意に定まるかと、その答えを特定の言語で計算できるかを区別する。情報を除外して差の有無を確認する方法の参考文献である。論文のデータベースビューと Plumbline のロール別ビューは対象が異なる。
 - [Clifton — Normalization](https://www.cs.purdue.edu/homes/clifton/cs348/Normalization.pdf) — 冗長な更新・情報を失わない分解・依存関係の保存を検討する資料である。要求と観測の独立性や意思決定の由来を識別する方法は Plumbline 側の課題である。

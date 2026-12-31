@@ -39,7 +39,7 @@ flowchart LR
 
 | 大課題 | 説明 | 詳しい文書 |
 |---|---|---|
-| ① 要望・制約の特定 | 発言や反応から何を特定し、記録する必要があるかを決める | 未作成。入出力は[四つの処理](concept/model.md#四つの処理と入出力)に記載 |
+| ① 要望・制約の特定 | 発言や反応から何を特定し、記録する必要があるかを決める。推定した内容は PO などの了承を得てから次に渡す | 未作成。入出力は[四つの処理](concept/model.md#四つの処理と入出力)に記載 |
 | ② 実現 | ほかの三つとの整合性を維持しながら開発する | 未作成。入出力は[四つの処理](concept/model.md#四つの処理と入出力)に記載 |
 | ③ 共通内部表現の構築 | 要望・制約や判断に基づく期待を対象版の実装と結び、何をどこまで検証したかを示す | [共通内部表現の構築案](concept/internal-representation.md) ・ [サンプルプロジェクトでの検証](concept/internal-representation.md#サンプルプロジェクトでの検証) ・ [DISC-1 整合性保証](discussions/DISC-1-consistency.md) |
 | ④ ビュー生成 | 共通内部表現からビューの定義に従って各種文書をプログラムで成形する | [ビュー生成の方法](concept/view-generation.md) ・ [判定閾値の例](concept/view-generation.md#判定閾値の例) ・ [DISC-2 ビューの自動生成](discussions/DISC-2-view-generation.md) |

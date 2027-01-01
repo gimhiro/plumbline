@@ -156,8 +156,11 @@ HTML は構文解析器で要素と属性を取得し、埋め込まれたコー
 | PHP | PHPStan の [Collector](https://phpstan.org/developing-extensions/collectors) と [Scope](https://phpstan.org/developing-extensions/scope) | 構文と式の型の一括の収集、解析器が備える結果の再利用 | 型の宣言がない関数をまたぐ取得範囲 |
 | Vue | `@vue/language-core` の 3 系と TypeScript の 6 系 | 安定版の組み合わせによる、テンプレートとスクリプトの一体の解析 | 元の `.vue` の位置への変換の正確さ |
 | HTML | parse5 | 要素と属性の元の位置の取得、構文の誤りの取得 | JavaScript の文字列から作成する HTML での、元の文字列の位置への対応付け |
+| Rust | [rust-analyzer](https://docs.rs/ra_ap_hir/latest/ra_ap_hir/struct.Semantics.html) のライブラリ | 安定版の Rust での構文、参照先、推論した型、マクロの展開前の位置の取得 | 実際のコードでの取得範囲と所要時間。版をまたぐ互換の保証はなし |
 
 Ruby は、推奨する組み合わせだけで必要な情報を取得できるとは判断できない。Vue を含むプロジェクトでは、`.vue` から参照する TypeScript と JavaScript も 6 系で解析し、異なる版の解析結果を混在させない。Vue の言語ツールの 3 系は TypeScript 7 の上で[直接は動作しない](https://github.com/johnsoncodehk/typescript-native-bridge)ためである。
+
+Rust では rust-analyzer のライブラリの版を固定し、版を更新する場合は、同じコードから旧版と新版で取得した結果を比較する。項目の型を宣言せずに JSON の値を受け渡すコードでは、解析器が取得する型から項目の名前は分からない。そのため、接続プログラムが関数をまたいで値の読み取りと組み立てを追跡し、項目と条件を取得する。手続きマクロと `build.rs` はコンパイル時に実行されるプログラムである。解析ではこれらの実行を原則として停止し、必要な情報が欠ける場合に限り、隔離した環境で実行する。実行できず必要な情報を取得できない場合は、影響範囲を示してエラーとする。
 
 次の表に、推奨しない主な候補と理由を示す。
 
@@ -170,6 +173,10 @@ Ruby は、推奨する組み合わせだけで必要な情報を取得できる
 | PHP | Psalm | PHPStan の推論が不足する場合の比較候補 |
 | Vue | 言語ツールの [4 系](https://github.com/vuejs/language-tools/pull/6170)と TypeScript 7.1 | 調査した版が alpha 版。安定版の公開後の統一候補 |
 | HTML | html5ever、tree-sitter-html | 元の位置の取得方法が未確認、または parse5 より優先する根拠の不足 |
+| Rust | rustc の内部の API | nightly の Rust と、互換が保証されない内部の API への依存。rust-analyzer の精度が不足する場合の比較候補 |
+| Rust | [Charon](https://github.com/AeneasVerif/charon) | コンパイラの中間表現が中心であり、元の構文の認識に別の処理が必要。値の追跡だけが不足する場合の比較候補 |
+| Rust | syn、tree-sitter-rust | 参照先と型の取得が不可 |
+| Rust | rust-analyzer の `scip` コマンド | 参照先が決まらない箇所と式ごとの型の出力の欠落 |
 
 ### 基幹部分と解析器の間の受け渡しの案
 
@@ -284,7 +291,7 @@ Rust を優先して Go と比較した理由は、基幹部分が大量の参�
 - 依存パッケージを取得できない場合は、そのパッケージが登録する入口と型を取得できない。この場合の判定は[解析の状態と CI の判定の案](#解析の状態と-ci-の判定の案)に示す。
 - 差分解析と全体の解析を比較する時期は未決定である。再利用の仕組みの変更時と定期実行時だけに比較する案では、依存関係の記録に漏れがある場合に、次の比較まで設計書が実際のシステムと一致しない可能性がある。すべての CI で比較する案では、差分解析による時間の短縮がなくなる。
 - JavaScript の文字列から作成する HTML では、実行時に決まる文字列がタグや属性の境界を変える場合に、ボタンと処理の対応を確定できない。
-- サンプルプロジェクトの対局エンジンは Rust で記述されているが、[言語ごとに使用する解析器の案](#言語ごとに使用する解析器の案)に Rust の解析器は含まれていない。使用する解析器は未決定である。
+- サンプルプロジェクトの対局エンジンは Rust で記述されており、API の入力と応答を項目の型を宣言しない JSON の値で受け渡す。値の追跡によって項目の有無と条件をどこまで正しく取得できるかは検証していない。
 - サンプルプロジェクトの画面の部品は JavaScript の文字列の中に HTML として記述されている。React や Vue の規則では抽出できないため、専用の規則が必要であるが、規則の案は作成していない。
 - 共通の型や経路の設定を変更した場合は、影響がコード全体に及ぶことがある。
 - 候補とした解析器と文法の利用条件は、すべては確認していない。PHP の解析器の [Intelephense](https://www.npmjs.com/package/intelephense) は、用途を個人の利用者が編集用の道具と組み合わせる場合に限定している。[OpenRewrite](https://docs.openrewrite.org/licensing/openrewrite-licensing) は言語によって利用条件が異なり、Java の部分は Apache-2.0、JavaScript、TypeScript、Python、Ruby などの部分は Moderne Source Available License である。

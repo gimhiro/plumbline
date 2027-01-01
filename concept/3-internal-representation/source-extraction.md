@@ -17,7 +17,7 @@
 | a | 断片の種類 | [案](../../discussions/3-internal-representation/DISC-4-code-extraction.md#断片の種類の案)あり |
 | b | 一件の数え方と断片同士の関係 | [画面と API の区切り方](#画面と-api-の区切り方)は決定済み。[確認した範囲](../../discussions/3-internal-representation/DISC-4-code-extraction.md#画面と-api-の区切り方の確認)は一部に限定 |
 | c | 断片ごとの項目 | 最初に作成するビューに使用する項目の[案](../../discussions/3-internal-representation/DISC-4-code-extraction.md#断片の種類の案)あり |
-| d | 項目ごとの導出方法。抽出元となるコードの箇所と、適用する規則 | [決定論での抽出](#決定論での抽出)と[静的解析で決まらない箇所の扱い](#静的解析で決まらない箇所)は決定済み。[解析の構成](#解析の構成)は、言語ごとの解析器を基幹部分で統合することまで決定済みで、分担の詳細は案あり。[画面遷移の規則](../../discussions/3-internal-representation/DISC-4-code-extraction.md#画面遷移の導出の案)は案あり。[抽出の漏れを検出する方法](#抽出の漏れ)は未決定 |
+| d | 項目ごとの導出方法。抽出元となるコードの箇所と、適用する規則 | [決定論での抽出](#決定論での抽出)と[静的解析で決まらない箇所の扱い](#静的解析で決まらない箇所)は決定済み。[解析の構成](#解析の構成)は、言語ごとの解析器を基幹部分で統合することまで決定済みで、分担の詳細は試作で確かめる案あり。[画面遷移の規則](../../discussions/3-internal-representation/DISC-4-code-extraction.md#画面遷移の導出の案)は案あり。[抽出の漏れを検出する方法](#抽出の漏れ)は未決定 |
 | e | コードから導出できない情報の一覧、情報が生まれる単位と時点、共通内部表現で保持するときの種類 | ②での保持は決定済み。情報の一覧は[案](../../discussions/3-internal-representation/DISC-3-representation-units.md#コードから取れない情報)あり。保存場所と形式は未決定 |
 
 c から e の違いを画面遷移を例として以下に示す。
@@ -43,7 +43,7 @@ c から e の違いを画面遷移を例として以下に示す。
 
 解析は言語ごとに既存の解析器を使用し、結果を共通の基幹部分で統合する構成とする。基幹部分の言語は Rust とする。Go との比較では、Rust に大きな不利が見つからなかったためである。測定の結果は [DISC-4 コードからの自動抽出](../../discussions/3-internal-representation/DISC-4-code-extraction.md#基幹部分の言語)に示す。
 
-言語ごとに使用する解析器と、基幹部分と言語ごとの部分の詳しい分担は検討中である。分担の案と、統合する構成を含む五つの構成の比較は [DISC-4 コードからの自動抽出](../../discussions/3-internal-representation/DISC-4-code-extraction.md#解析の構成)に示す。
+言語ごとに使用する解析器、基幹部分と言語ごとの部分の詳しい分担、両者の間の受け渡し、CI の判定は案の段階であり、試作で確かめた結果に基づいて見直す。試作の対象は基幹部分と、[サンプルプロジェクト](../../discussions/3-internal-representation/DISC-1-consistency.md#サンプルプロジェクトでの検証)で使用する言語と画面の書き方に対応する部分とする。案の内容と、統合する構成を含む五つの構成の比較は [DISC-4 コードからの自動抽出](../../discussions/3-internal-representation/DISC-4-code-extraction.md#解析の構成)に示す。
 
 ## 決定論での抽出
 

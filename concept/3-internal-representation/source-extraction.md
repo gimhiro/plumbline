@@ -17,7 +17,7 @@
 | a | 断片の種類 | [案](../../discussions/3-internal-representation/DISC-4-code-extraction.md#断片の種類の案)あり |
 | b | 一件の数え方と断片同士の関係 | [画面と API の区切り方](#画面と-api-の区切り方)は決定済み。[確認した範囲](../../discussions/3-internal-representation/DISC-4-code-extraction.md#画面と-api-の区切り方の確認)は一部に限定 |
 | c | 断片ごとの項目 | 最初に作成するビューに使用する項目の[案](../../discussions/3-internal-representation/DISC-4-code-extraction.md#断片の種類の案)あり |
-| d | 項目ごとの導出方法。抽出元となるコードの箇所と、適用する規則 | [決定論での抽出](#決定論での抽出)と[静的解析で決まらない箇所の扱い](#静的解析で決まらない箇所)は決定済み。[画面遷移の規則](../../discussions/3-internal-representation/DISC-4-code-extraction.md#画面遷移の導出の案)は案あり。[抽出の漏れを検出する方法](#抽出の漏れ)は未決定 |
+| d | 項目ごとの導出方法。抽出元となるコードの箇所と、適用する規則 | [決定論での抽出](#決定論での抽出)と[静的解析で決まらない箇所の扱い](#静的解析で決まらない箇所)は決定済み。[画面遷移の規則](../../discussions/3-internal-representation/DISC-4-code-extraction.md#画面遷移の導出の案)は案あり。[抽出の漏れを検出する方法](#抽出の漏れ)と多数の言語を対象とする[解析の構成](../../discussions/3-internal-representation/DISC-4-code-extraction.md#解析の構成)は未決定 |
 | e | コードから導出できない情報の一覧、情報が生まれる単位と時点、共通内部表現で保持するときの種類 | ②での保持は決定済み。情報の一覧は[案](../../discussions/3-internal-representation/DISC-3-representation-units.md#コードから取れない情報)あり。保存場所と形式は未決定 |
 
 c から e の違いを画面遷移を例として以下に示す。

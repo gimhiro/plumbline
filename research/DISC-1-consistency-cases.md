@@ -4,7 +4,7 @@
 
 ## 既存の事例
 
-一次資料で確認した。どの事例も、実行による動作の確認はしていない。次の表は、確認日ごとの事例と版を示す。
+一次資料で確認した。どの事例も実行による動作の確認はしていない。次の表は確認日ごとの事例と版を示す。
 
 | 確認日 | 事例と確認した版 |
 |---|---|
@@ -17,7 +17,7 @@
 
 ### 比較
 
-次の表は、各事例の検証対象、保証の強さ、人が用意する主な入力を示す。
+次の表は各事例の検証対象、保証の強さ、人が用意する主な入力を示す。
 
 | 事例 | 検証対象 | 保証の強さ | 人が用意する主な入力 |
 |---|---|---|---|
@@ -39,9 +39,9 @@ Java のバイトコードを読み込み、パッケージやクラスの依存
 
 ArchUnit の検証対象は以下である。
 
-- 構造については、図を規則にした場合、読み込んだクラスの依存が図の矢印に従うかを検査する。図にない向きの依存は違反になる（[§8.5](https://www.archunit.org/userguide/html/000_Index.html#_plantuml_component_diagrams_as_rules)）。
-- 完全性の一部については、どのコンポーネントにも属さないクラスを違反にする。ただし、依存がすべて無視の設定に当たるクラスは検査しない（[PlantUmlArchCondition](https://github.com/TNG/ArchUnit/blob/v1.5.1/archunit/src/main/java/com/tngtech/archunit/library/plantuml/rules/PlantUmlArchCondition.java#L165)）。
-- 継続性の一部については、既存の違反を記録し、以後は新しい違反だけを報告できる（[§8.6](https://www.archunit.org/userguide/html/000_Index.html#_freezing_arch_rules)）。
+- 構造については図を規則にした場合、読み込んだクラスの依存が図の矢印に従うかを検査する。図にない向きの依存は違反になる（[§8.5](https://www.archunit.org/userguide/html/000_Index.html#_plantuml_component_diagrams_as_rules)）。
+- 完全性の一部についてはどのコンポーネントにも属さないクラスを違反にする。ただし、依存がすべて無視の設定に当たるクラスは検査しない（[PlantUmlArchCondition](https://github.com/TNG/ArchUnit/blob/v1.5.1/archunit/src/main/java/com/tngtech/archunit/library/plantuml/rules/PlantUmlArchCondition.java#L165)）。
+- 継続性の一部については既存の違反を記録し、以後は新しい違反だけを報告できる（[§8.6](https://www.archunit.org/userguide/html/000_Index.html#_freezing_arch_rules)）。
 
 #### 保証の強さ
 
@@ -61,12 +61,12 @@ ArchUnit が検出できないものは以下である。
 - 図にあるが実装にない依存は検出できない。検査は、クラスの実際の依存が許可された範囲に収まるかだけを確認する（[PlantUmlArchCondition](https://github.com/TNG/ArchUnit/blob/v1.5.1/archunit/src/main/java/com/tngtech/archunit/library/plantuml/rules/PlantUmlArchCondition.java#L165)）。
 - 図に書き忘れたコンポーネントへの依存は検出できない。この状態は、図に含まれる依存だけを確認する設定で起きる（[同ソースの説明](https://github.com/TNG/ArchUnit/blob/v1.5.1/archunit/src/main/java/com/tngtech/archunit/library/plantuml/rules/PlantUmlArchCondition.java#L300)）。
 - 無視の一覧に一致する違反は検出されない（[§7.8](https://www.archunit.org/userguide/html/000_Index.html#_ignoring_violations)）。
-- 文字列で指定したクラスをリフレクションで呼ぶ依存や、コンパイル時に値へ置き換わる定数の参照は、バイトコードに型の参照が残らないため検出できないと考えられる。
+- 文字列で指定したクラスをリフレクションで呼ぶ依存やコンパイル時に値へ置き換わる定数の参照は、バイトコードに型の参照が残らないため検出できないと考えられる。
 - 依存が図に従っていても、処理の条件や結果が設計どおりかは分からないと考えられる。
 
 ### Amazon S3 / ShardStore
 
-ShardStore は S3 のストレージノードで動くキーバリューストアである。4 万行を超える Rust の実装を、同じ Rust で記述した小さな参照モデルと比較する（[論文 §1](https://jamesbornholt.com/papers/shardstore-sosp21.pdf#page=1)、[§3.2](https://jamesbornholt.com/papers/shardstore-sosp21.pdf#page=5)）。論文は完全な形式検証を目標にしないと明記している。
+ShardStore は S3 のストレージノードで動くキーバリューストアである。4 万行を超える Rust の実装を同じ Rust で記述した小さな参照モデルと比較する（[論文 §1](https://jamesbornholt.com/papers/shardstore-sosp21.pdf#page=1)、[§3.2](https://jamesbornholt.com/papers/shardstore-sosp21.pdf#page=5)）。論文は完全な形式検証を目標にしないと明記している。
 
 #### 検証対象と保証の強さ
 
@@ -82,7 +82,7 @@ ShardStore は S3 のストレージノードで動くキーバリュースト�
 
 継続性と、報告された実績は以下である。
 
-- 継続性については、参照モデルを単体テストのモックにも使用するため、機能の追加時にモデルを更新する必要がある（[§3.2](https://jamesbornholt.com/papers/shardstore-sosp21.pdf#page=5)）。コードカバレッジを用いて、検査の届かない箇所を特定する（[§4.2](https://jamesbornholt.com/papers/shardstore-sosp21.pdf#page=7)）。AWS は 2021 年のブログで、デプロイのたびに検証すると述べている（[AWS Storage Blog](https://aws.amazon.com/blogs/storage/how-automated-reasoning-helps-us-innovate-at-s3-scale/)）。
+- 継続性については参照モデルを単体テストのモックにも使用するため、機能の追加時にモデルを更新する必要がある（[§3.2](https://jamesbornholt.com/papers/shardstore-sosp21.pdf#page=5)）。コードカバレッジを用いて、検査の届かない箇所を特定する（[§4.2](https://jamesbornholt.com/papers/shardstore-sosp21.pdf#page=7)）。AWS は 2021 年のブログでデプロイのたびに検証すると述べている（[AWS Storage Blog](https://aws.amazon.com/blogs/storage/how-automated-reasoning-helps-us-innovate-at-s3-scale/)）。
 - 本番に出る前に 16 件の問題を防いだと報告している（[§8.1](https://jamesbornholt.com/papers/shardstore-sosp21.pdf#page=11)）。
 
 #### 入力と自動で得られる情報
@@ -113,7 +113,7 @@ Spring Boot アプリケーションのコードからモジュールのモデ�
 
 検証対象は以下である。
 
-- 構造については、次の三つを検証する（[Verification](https://docs.spring.io/spring-modulith/reference/verification.html)）。
+- 構造については次の三つを検証する（[Verification](https://docs.spring.io/spring-modulith/reference/verification.html)）。
   - モジュール間に循環がない。
   - 他モジュールの内部パッケージを参照しない。`OPEN` と宣言したモジュールへの参照は許可する。
   - 許可する依存を宣言した場合は、それ以外のモジュールに依存しない。宣言は任意である。
@@ -128,7 +128,7 @@ Spring Boot アプリケーションのコードからモジュールのモデ�
 
 入力と自動で得られる情報は以下である。
 
-- 人が用意して維持する入力は、モジュールに対応するパッケージの配置である。必要に応じて、許可する依存を `@ApplicationModule` で、公開範囲を `@NamedInterface` で記載する（[Fundamentals](https://docs.spring.io/spring-modulith/reference/fundamentals.html#modules.explicit-dependencies)）。
+- 人が用意して維持する入力は、モジュールに対応するパッケージの配置である。必要に応じて、許可する依存を `@ApplicationModule` で公開範囲を `@NamedInterface` で記載する（[Fundamentals](https://docs.spring.io/spring-modulith/reference/fundamentals.html#modules.explicit-dependencies)）。
 - 自動で得られる情報は、モジュールの一覧、含まれる Spring Bean、モジュール間の依存である（[Fundamentals](https://docs.spring.io/spring-modulith/reference/fundamentals.html#modules.application-modules)）。生成できる資料は [DISC-2 ビューの自動生成の事例調査](DISC-2-view-generation-cases.md#spring-modulith)で扱う。
 
 #### 検出できないもの
@@ -136,9 +136,9 @@ Spring Boot アプリケーションのコードからモジュールのモデ�
 検出できないものは以下である。
 
 - 宣言したが使われていない依存は検出できない。検証は実際の依存を一つずつ確認し、宣言に対応する依存の有無は確認しない（[ApplicationModule](https://github.com/spring-projects/spring-modulith/blob/2.2.0/spring-modulith-core/src/main/java/org/springframework/modulith/core/ApplicationModule.java#L415)）。
-- 許可する依存を宣言していないモジュールで増えた、公開 API への依存は、循環しない限り違反にならない（[Verification](https://docs.spring.io/spring-modulith/reference/verification.html)）。
+- 許可する依存を宣言していないモジュールで増えた公開 API への依存は、循環しない限り違反にならない（[Verification](https://docs.spring.io/spring-modulith/reference/verification.html)）。
 - モデルはコードから生成されるため、コードと注釈が一緒に誤って変わると違反にならないと考えられる。独立した設計書との一致を確認するには、別の入力との比較が必要であると考えられる。
-- ArchUnit と同じく、リフレクションによる依存と、処理の条件や結果の誤りは検出できないと考えられる。
+- ArchUnit と同じく、リフレクションによる依存と処理の条件や結果の誤りは検出できないと考えられる。
 
 ### Cedar
 
@@ -165,13 +165,13 @@ Cedar はアプリケーションの認可の規則を記述する言語であ�
 
 - 人が用意して維持する入力は、モデル、証明、検査する性質、入力の生成器である。
 - 自動で得られる情報は、生成した入力、モデルと実装の結果の差、カバレッジである（[§4](https://arxiv.org/pdf/2407.01688#page=4)）。
-- 規模は、Rust の本番コード 15,693 行に対し、モデルが 1,673 行、証明が 5,714 行である。本番コードは、モデルのない構文解析器 4,114 行を含む（[表 1](https://arxiv.org/pdf/2407.01688#page=3)）。
+- 規模は、Rust の本番コード 15,693 行に対し、モデルが 1,673 行、証明が 5,714 行である。本番コードはモデルのない構文解析器 4,114 行を含む（[表 1](https://arxiv.org/pdf/2407.01688#page=3)）。
 
 #### 検出できないもの
 
 検出できないものは以下である。
 
-- 生成器が生成しない入力で起きる不具合は検出できない。構文の誤った規則や、テストの対象にしなかった API で見逃しがあった（[§4.3](https://arxiv.org/pdf/2407.01688#page=5)、[表 4](https://arxiv.org/pdf/2407.01688#page=8)）。
+- 生成器が生成しない入力で起きる不具合は検出できない。構文の誤った規則やテストの対象にしなかった API で見逃しがあった（[§4.3](https://arxiv.org/pdf/2407.01688#page=5)、[表 4](https://arxiv.org/pdf/2407.01688#page=8)）。
 - 利用者が記述した認可の規則が、意図した権限の設計と合っているかは判定できない。規則を正しく記述する責任は利用者にある（[Security](https://docs.cedarpolicy.com/other/security.html)）。
 - 業務アプリケーションに同じ方法を使用する場合は、業務規則ごとにモデルを記述する必要があると考えられる。モデルが業務要求と違っていれば、実装と一致しても誤りは残ると考えられる。
 
@@ -183,9 +183,9 @@ OpenAPI や GraphQL などの API 定義からテストの入力を作成し、�
 
 検証対象は以下である。
 
-- 振る舞いについては、応答の状態コード、ヘッダー、本文の形式が定義に合うかを検査する。定義に反する入力を拒否し、定義に合う入力を受け付けるかも検査する（[Checks](https://schemathesis.readthedocs.io/en/stable/reference/checks/#core-response-validation)）。
-- 複数の操作にまたがる振る舞いについては、削除した資源が残っていないか、作成した資源を取得できるかを検査する。操作の間のつながりが分かる場合に限る（[Stateful behavior](https://schemathesis.readthedocs.io/en/stable/reference/checks/#stateful-behavior)）。
-- 完全性の一部については、双方向で次の違いを検出する。
+- 振る舞いについては応答の状態コード、ヘッダー、本文の形式が定義に合うかを検査する。定義に反する入力を拒否し、定義に合う入力を受け付けるかも検査する（[Checks](https://schemathesis.readthedocs.io/en/stable/reference/checks/#core-response-validation)）。
+- 複数の操作にまたがる振る舞いについては削除した資源が残っていないか、作成した資源を取得できるかを検査する。操作の間のつながりが分かる場合に限る（[Stateful behavior](https://schemathesis.readthedocs.io/en/stable/reference/checks/#stateful-behavior)）。
+- 完全性の一部については双方向で次の違いを検出する。
 
 | 方向 | 検出するもの | 出典 |
 |---|---|---|
@@ -196,7 +196,7 @@ OpenAPI や GraphQL などの API 定義からテストの入力を作成し、�
 
 #### 保証の強さ
 
-定義の制約から作成した境界値と、ランダムな入力を使用する（[Data generation](https://schemathesis.readthedocs.io/en/stable/explanations/data-generation/#testing-phases)）。保証の強さの区分は試した範囲での確認に当たる。
+定義の制約から作成した境界値とランダムな入力を使用する（[Data generation](https://schemathesis.readthedocs.io/en/stable/explanations/data-generation/#testing-phases)）。保証の強さの区分は試した範囲での確認に当たる。
 
 #### 入力と自動で得られる情報
 
@@ -216,13 +216,13 @@ OpenAPI や GraphQL などの API 定義からテストの入力を作成し、�
 
 ### Software Reflexion Models
 
-人が記述した設計のモデルと、コードから抽出した呼び出しなどの関係を、対応表を使用して比較する手法である（[論文 §1](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=1)）。1995 年の論文であり、設計にあって実装にないものと、実装にあって設計にないものの両方を示す。
+人が記述した設計のモデルと、コードから抽出した呼び出しなどの関係を、対応表を使用して比較する手法である（[論文 §1](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=1)）。1995 年の論文であり、設計にあって実装にないものと実装にあって設計にないものの両方を示す。
 
 #### 検証対象
 
 検証対象は以下である。
 
-- 構造と完全性については、比較の結果を次の表のとおり三つに分ける（[§2](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=3)）。
+- 構造と完全性については比較の結果を次の表のとおり三つに分ける（[§2](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=3)）。
 
 | 結果 | 意味 |
 |---|---|
@@ -230,7 +230,7 @@ OpenAPI や GraphQL などの API 定義からテストの入力を作成し、�
 | divergence | 実装にあって設計にない関係 |
 | absence | 設計にあって実装にない関係 |
 
-- この手法は、25 万行の NetBSD と 100 万行を超える Excel の構造の把握に使用された。6,000 行の C++ の実装を事前の設計書と比較し、すべて一致した例もある（[§2](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=2)、[§4](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=7)）。
+- この手法は 25 万行の NetBSD と 100 万行を超える Excel の構造の把握に使用された。6,000 行の C++ の実装を事前の設計書と比較し、すべて一致した例もある（[§2](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=2)、[§4](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=7)）。
 
 #### 保証の強さ
 
@@ -249,11 +249,11 @@ OpenAPI や GraphQL などの API 定義からテストの入力を作成し、�
 
 - 対応表に含めていないコードの関係は検出できない。対応表から漏れた要素を確認する問い合わせはある（[§6](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=9)）。
 - absence の原因は区別できない。実装がない場合と対応表が不完全な場合があり、人が確認する（[§6](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf#page=9)）。
-- 比較するのは要素の間の関係であるため、処理の条件や結果の違いと、業務規則の実装漏れは分からないと考えられる。
+- 比較するのは要素の間の関係であるため、処理の条件や結果の違いと業務規則の実装漏れは分からないと考えられる。
 
 ### LLM による要求や文書とコードの照合
 
-自然言語の要求や文書とコードの不一致を LLM で検出する方法である。実務の報告 2 件、テストを組み合わせる研究 1 件、LLM の判定の誤りを測定した研究 1 件を確認した。次の表は、各資料が照合する対象と方法を示す。
+自然言語の要求や文書とコードの不一致を LLM で検出する方法である。実務の報告 2 件、テストを組み合わせる研究 1 件、LLM の判定の誤りを測定した研究 1 件を確認した。次の表は各資料が照合する対象と方法を示す。
 
 | 資料 | 照合するもの | 方法 |
 |---|---|---|
@@ -281,7 +281,7 @@ OpenAPI や GraphQL などの API 定義からテストの入力を作成し、�
 | CASCADE。実際のリポジトリ | 9 件のリポジトリの合計で誤検出 44 件、正しい検出 30 件。合計は表の値から計算した（[表 4](https://arxiv.org/pdf/2604.19400#page=18)） | 記載がない |
 | Jin と Chen の研究 | 判定だけを求めると正しいコードの 20.0〜47.6%、説明と修正案も求めると 25.0〜89.0% を要求に合わないと判定した。値は表の正答率から計算した（[表 1](https://arxiv.org/pdf/2508.12358#page=3)） | 正しいコードだけを使うため測定していない |
 
-- ARC-V の評価には、別の LLM による自動の判定を使用する。その説明を人が確認したところ、抽出したチケットの 80% で正しかった（[§4.1](https://solar.cs.ucl.ac.uk/pdf/baker2026fse.pdf#page=8)）。
+- ARC-V の評価には別の LLM による自動の判定を使用する。その説明を人が確認したところ、抽出したチケットの 80% で正しかった（[§4.1](https://solar.cs.ucl.ac.uk/pdf/baker2026fse.pdf#page=8)）。
 - Jin と Chen の研究のモデルは GPT-4o、Claude 3.5 Sonnet、Gemini 2.0 Flash である。要求から義務を抽出してから照合する指示などでは、多くの条件で正答率が上がった（[表 2](https://arxiv.org/pdf/2508.12358#page=4)）。
 - 資料ごとに対象と指標が異なるため、数値は相互に比較できない。
 
@@ -298,14 +298,14 @@ OpenAPI や GraphQL などの API 定義からテストの入力を作成し、�
 
 - 要求とコードの対応が分からない部分は、検出の限界に当たる。NIO の事例では、対応の情報が欠けていたため判断が分かれた指摘があった（[§III](https://arxiv.org/pdf/2605.17926#page=3)）。
 - 文書の記述が足りない部分の正誤も、検出の限界に当たる。CASCADE では、生成したテストとコードが同じ誤った仮定を立てた例がある（[§6.2](https://arxiv.org/pdf/2604.19400#page=17)）。
-- 実装にあって要求にないものの検出は、確認できていない。4 件の資料には、これを網羅して検出したという記載がない。
+- 実装にあって要求にないものの検出は確認できていない。4 件の資料には、これを網羅して検出したという記載がない。
 - 指摘がないことは、要求を満たすことの根拠にならないと考えられる。見逃しの割合が高いか、測定されていないためであると考えられる。
 
 ### 確認できなかったこと
 
-2026-12-31 の検索は英語の 3 件で、要求や設計書とコードの不一致の検出、LLM による要求の充足の判定、業務規則とコードの双方向の対応を対象とした。この検索の結果は以下である。
+2026-12-31 の検索は英語の 3 件で要求や設計書とコードの不一致の検出、LLM による要求の充足の判定、業務規則とコードの双方向の対応を対象とした。この検索の結果は以下である。
 
-- 業務規則の実装について、設計にあって実装にないものと、実装にあって設計にないものの両方を網羅して検出した事例は見つからなかった。双方向の検出を確認できたのは、構造の関係と API 定義の一部である。
+- 業務規則の実装について、設計にあって実装にないものと実装にあって設計にないものの両方を網羅して検出した事例は見つからなかった。双方向の検出を確認できたのは、構造の関係と API 定義の一部である。
 - 業務要求とコードの照合で、誤検出と見逃しの両方を測定した実務の事例は見つからなかった。
 
 DMN の決定表と実装を照合する方法は調査していない。

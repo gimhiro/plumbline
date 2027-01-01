@@ -1,0 +1,16 @@
+[package]
+name = "analyzer-core"
+version = "0.1.0"
+edition = "2024"
+publish = false
+default-run = "analyzer-core"
+
+[dependencies]
+prost = "0.14.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11.3"
+
+[build-dependencies]
+prost-build = "0.14.6"
+protox = "0.10.0"

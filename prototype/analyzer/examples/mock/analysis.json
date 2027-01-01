@@ -1,0 +1,17 @@
+{
+  "revision": "example",
+  "environments": {
+    "production": {}
+  },
+  "projects": [
+    {
+      "key": "app",
+      "language": "mock",
+      "root": ".",
+      "connector": ["cargo", "run", "--quiet", "--bin", "mock_connector", "--", "ok"],
+      "sources": ["src"],
+      "extensions": ["txt"],
+      "capabilities": ["declarations", "references", "api_calls", "api_entries"]
+    }
+  ]
+}

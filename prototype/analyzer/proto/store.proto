@@ -1,0 +1,19 @@
+// 基幹部分が保存する形式。接続プログラムは使わない。
+syntax = "proto3";
+
+package plumbline.store.v1;
+
+import "connector.proto";
+
+message OwnerResult {
+  string project = 1;
+  plumbline.connector.v1.Owner owner = 2;
+  string input_digest = 3;   // 元のファイルの内容。project_rule では空
+  string context_digest = 4; // 接続プログラム、解析器、規則の版、設定、環境
+  bool excluded = 5;
+  repeated plumbline.connector.v1.Fact facts = 6;
+  repeated plumbline.connector.v1.Dependency dependencies = 7;
+  repeated plumbline.connector.v1.Lookup lookups = 8;
+  repeated plumbline.connector.v1.Diagnostic diagnostics = 9;
+  repeated plumbline.connector.v1.Coverage coverage = 10;
+}

@@ -1,0 +1,281 @@
+// 基幹部分と接続プログラムの間の受け渡しの形式。
+//
+// 各メッセージの前に、バイト数を varint で付ける (Protobuf の delimited 形式)。
+//   接続プログラムの標準出力: Hello → (ResultChunk* → OwnerEnd)* → RunEnd
+//   接続プログラムの標準入力: AnalyzeRequest を 1 件。送信後に閉じる
+// 廃止した項目の番号は再利用しない。意味が変わる変更では protocol_version を上げる。
+syntax = "proto3";
+
+package plumbline.connector.v1;
+
+message ConnectorMessage {
+  oneof body {
+    Hello hello = 1;
+    ResultChunk chunk = 2;
+    OwnerEnd owner_end = 3;
+    RunEnd run_end = 4;
+  }
+}
+
+// ---- 開始と依頼 ----
+
+message Hello {
+  uint32 protocol_version = 1; // 現在は 1
+  string connector_name = 2;
+  string connector_version = 3;
+  repeated ToolVersion analyzers = 4;
+  repeated Capability capabilities = 5;
+}
+
+message ToolVersion {
+  string name = 1;
+  string version = 2;
+}
+
+// 取得できる断片の種類。
+enum Capability {
+  CAPABILITY_UNSPECIFIED = 0;
+  CAPABILITY_DECLARATIONS = 1;
+  CAPABILITY_REFERENCES = 2;
+  CAPABILITY_API_CALLS = 3;
+  CAPABILITY_API_ENTRIES = 4;
+}
+
+message AnalyzeRequest {
+  string revision = 1;
+  Project project = 2;
+  Environment environment = 3;
+  repeated ToolVersion rules = 4;
+  repeated Capability required_capabilities = 5;
+  // 結果を返すファイル。ここにあるすべてのファイルに OwnerEnd を返す。
+  repeated string target_files = 6;
+  // 前回の完了した結果との差。
+  repeated string added_files = 7;
+  repeated string changed_files = 8;
+  repeated string removed_files = 9;
+}
+
+message Project {
+  string key = 1;
+  string language = 2;
+  string root = 3;                     // 絶対パス。ほかのパスは root からの相対で、区切りは "/"
+  repeated InputFile files = 4;        // 対象のソースと設定ファイル
+  repeated string excluded_files = 5;  // 設定で対象外とした範囲のファイル。結果は返さない
+  string options_json = 6;             // 接続プログラムごとの設定
+}
+
+message InputFile {
+  string path = 1;
+  string content_digest = 2; // 内容の SHA-256 (16 進の小文字)
+  InputRole role = 3;
+}
+
+enum InputRole {
+  INPUT_ROLE_UNSPECIFIED = 0;
+  INPUT_ROLE_SOURCE = 1;
+  INPUT_ROLE_CONFIG = 2;
+}
+
+message Environment {
+  string key = 1;
+  repeated Setting settings = 2;
+}
+
+message Setting {
+  string name = 1;
+  string value = 2;
+}
+
+// ---- 結果 ----
+
+// 結果を差し替える単位。
+message Owner {
+  oneof kind {
+    string file = 1;         // 元のファイル
+    string project_rule = 2; // 複数のファイルから作る結果。生成する規則の名前
+  }
+}
+
+// 1 つの Owner の結果を何件に分けてもよい。sequence は Owner ごとに 0 から始める。
+message ResultChunk {
+  Owner owner = 1;
+  uint32 sequence = 2;
+  repeated Fact facts = 3;
+  repeated Dependency dependencies = 4;
+  repeated Lookup lookups = 5;
+  repeated Diagnostic diagnostics = 6;
+}
+
+// Owner の結果の終わり。断片がないファイルにも返す (chunk_count = 0)。
+message OwnerEnd {
+  Owner owner = 1;
+  uint32 chunk_count = 2;
+  repeated Coverage coverage = 3; // 依頼の required_capabilities のすべてを含める
+}
+
+// 全体の終わり。これがない結果は途切れたものとして扱う。
+message RunEnd {
+  uint32 owner_count = 1; // 送った OwnerEnd の件数
+}
+
+// ---- 断片 ----
+
+message Fact {
+  string local_key = 1; // Owner の中で一意。版をまたぐ ID には使わない
+  Evidence evidence = 2;
+  oneof payload {
+    Declaration declaration = 10;
+    Reference reference = 11;
+    ApiCall api_call = 12;
+    ApiEntry api_entry = 13;
+  }
+}
+
+message Declaration {
+  string symbol = 1; // プロジェクトの中で宣言を指す名前
+  string name = 2;
+  DeclarationKind kind = 3;
+}
+
+enum DeclarationKind {
+  DECLARATION_KIND_UNSPECIFIED = 0;
+  DECLARATION_KIND_FUNCTION = 1;
+  DECLARATION_KIND_CLASS = 2;
+  DECLARATION_KIND_VARIABLE = 3;
+  DECLARATION_KIND_TYPE = 4;
+}
+
+message Reference {
+  ReferenceKind kind = 1;
+  string from_symbol = 2;
+  Resolution target = 3; // 候補の value は参照先の symbol
+}
+
+enum ReferenceKind {
+  REFERENCE_KIND_UNSPECIFIED = 0;
+  REFERENCE_KIND_IMPORT = 1;
+  REFERENCE_KIND_INVOKE = 2;
+  REFERENCE_KIND_READ = 3;
+}
+
+// API の呼び出し。入口との対応は基幹部分が付ける。
+message ApiCall {
+  string from_symbol = 1;
+  string service = 2;         // 呼び出し先のサービスの名前
+  Resolution destination = 3; // 候補の value は "GET /items/{id}" の形
+}
+
+message ApiEntry {
+  string service = 1;
+  string method = 2;         // 大文字
+  string path = 3;           // "/items/{id}" の形。引数は {名前} とする
+  string handler_symbol = 4;
+  repeated Field fields = 5;
+  // 同じ要求に複数の入口が合う場合に、小さい値を優先する。登録順で決まる場合などに付ける。
+  int32 priority = 6;
+}
+
+message Field {
+  FieldDirection direction = 1;
+  string path = 2;     // "items[].name" の形
+  Resolution type = 3; // 候補の value は型の名前
+}
+
+enum FieldDirection {
+  FIELD_DIRECTION_UNSPECIFIED = 0;
+  FIELD_DIRECTION_INPUT = 1;
+  FIELD_DIRECTION_OUTPUT = 2;
+}
+
+// 値か参照先が決まったかどうか。
+message Resolution {
+  ResolutionState state = 1;
+  repeated Candidate candidates = 2;
+  string reason = 3;               // 決まらない理由
+  repeated string lookup_keys = 4; // 候補を探した Lookup の key
+}
+
+message Candidate {
+  string value = 1;
+  string condition = 2; // CONDITIONAL では必須
+}
+
+enum ResolutionState {
+  RESOLUTION_STATE_UNSPECIFIED = 0;
+  RESOLUTION_STATE_RESOLVED = 1;    // 確定。候補は 1 件
+  RESOLUTION_STATE_CONDITIONAL = 2; // 条件ごとに確定。すべての条件を扱えた場合だけに使う
+  RESOLUTION_STATE_AMBIGUOUS = 3;   // 複数の候補が残り、選ぶ条件が決まらない
+  RESOLUTION_STATE_UNKNOWN = 4;     // 解析は完了したが、コードから決まらない
+  RESOLUTION_STATE_UNAVAILABLE = 5; // 解析が完了せず、判定できない
+}
+
+// ---- 根拠、依存関係、探索の範囲、診断 ----
+
+message Evidence {
+  repeated Span spans = 1; // 1 件以上
+  string rule_name = 2;
+  string rule_version = 3;
+  repeated FactRef derived_from = 4;
+}
+
+// 元のファイルの先頭からの UTF-8 のバイト位置。end_byte は範囲に含めない。
+message Span {
+  string path = 1;
+  string content_digest = 2;
+  uint64 start_byte = 3;
+  uint64 end_byte = 4;
+}
+
+message FactRef {
+  Owner owner = 1;
+  string local_key = 2;
+}
+
+// consumer の断片が、provider の何を使ったか。
+message Dependency {
+  string consumer_key = 1; // 断片の local_key
+  string provider = 2;     // symbol、ファイル、パッケージなど
+  DependencyKind kind = 3;
+  string observed_digest = 4; // 使った内容の値。取れない場合は空
+}
+
+enum DependencyKind {
+  DEPENDENCY_KIND_UNSPECIFIED = 0;
+  DEPENDENCY_KIND_DECLARATION = 1;
+  DEPENDENCY_KIND_TYPE = 2;
+  DEPENDENCY_KIND_VALUE = 3;
+}
+
+// 候補を探した範囲。候補が見つからない場合も記録する。
+message Lookup {
+  string key = 1; // Owner の中で一意
+  string scope = 2;
+  string query = 3;
+  repeated string candidates = 4;
+  bool complete = 5; // 範囲のすべてを探せた
+}
+
+message Diagnostic {
+  string code = 1;
+  string cause = 2;
+  repeated string affected_scopes = 3;
+  repeated Span spans = 4;
+}
+
+// 断片の種類ごとに、ファイルの解析が完了したかどうか。
+message Coverage {
+  Capability capability = 1;
+  CoverageState state = 2;
+  string cause = 3;
+  repeated string missing_dependencies = 4;
+  repeated string affected_scopes = 5; // 空の場合はファイル全体
+}
+
+// 対象外は設定で決まるため、接続プログラムからは返さない。
+enum CoverageState {
+  COVERAGE_STATE_UNSPECIFIED = 0;
+  COVERAGE_STATE_COMPLETE = 1;
+  COVERAGE_STATE_FAILED = 2;
+  COVERAGE_STATE_MISSING_DEPENDENCY = 3; // missing_dependencies は必須
+  COVERAGE_STATE_UNSUPPORTED = 4;
+}

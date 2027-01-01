@@ -41,7 +41,7 @@ c から e の違いを画面遷移を例として以下に示す。
 
 解析では Python、Java、Ruby、TypeScript、JavaScript、PHP、HTML などの言語と、Vue や React などのフレームワークを対象とし、結果を同じ共通内部表現に格納する。
 
-解析は言語ごとに既存の解析器を使用し、結果を共通の基幹部分で統合する構成とする。基幹部分の言語は Rust を優先し、Go と比較する。Rust と Go の比較は実施していないため、基幹部分の言語は確定していない。
+解析は言語ごとに既存の解析器を使用し、結果を共通の基幹部分で統合する構成とする。基幹部分の言語は Rust とする。Go との比較では、Rust に大きな不利が見つからなかったためである。測定の結果は [DISC-4 コードからの自動抽出](../../discussions/3-internal-representation/DISC-4-code-extraction.md#基幹部分の言語)に示す。
 
 言語ごとに使用する解析器と、基幹部分と言語ごとの部分の詳しい分担は検討中である。分担の案と、統合する構成を含む五つの構成の比較は [DISC-4 コードからの自動抽出](../../discussions/3-internal-representation/DISC-4-code-extraction.md#解析の構成)に示す。
 

@@ -53,7 +53,7 @@
 
 ## 解析の構成
 
-抽出では Python、Java、Ruby、TypeScript、JavaScript、PHP、HTML などの言語と Vue や React などのフレームワークを対象とし、解析した結果を同じ共通内部表現に格納する。言語ごとに既存の解析器を使用し、結果を共通の基幹部分で統合する構成とすることは決定済みである。基幹部分の言語は Rust を優先し、Go と比較したうえで確定する。言語ごとに使用する解析器と処理の分担の詳細は未決定である。速度と解析の精度は測定していない。
+抽出では Python、Java、Ruby、TypeScript、JavaScript、PHP、HTML などの言語と Vue や React などのフレームワークを対象とし、解析した結果を同じ共通内部表現に格納する。言語ごとに既存の解析器を使用し、結果を共通の基幹部分で統合する構成とすることは決定済みである。基幹部分の言語は Rust とし、Go との比較の結果は[基幹部分の言語](#基幹部分の言語)に示す。言語ごとに使用する解析器と処理の分担の詳細は未決定である。言語ごとの解析器の速度と精度は測定していない。
 
 ### 構成が満たす条件
 
@@ -91,7 +91,7 @@
 | ツール | 取得できる情報 | 制約 |
 |---|---|---|
 | [tree-sitter](https://github.com/tree-sitter/tree-sitter/wiki/List-of-parsers) | 対象のすべての言語の構文木。Vue の文法は別の作者が提供。構文に誤りがある場合も取得可能 | 名前の参照先と型は取得不可。Vue の文法の最終更新は一覧では 2023 年 7 月 |
-| [TypeScript のコンパイラ](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) | TypeScript と JavaScript の参照先と型 | 7.0 には外部のプログラムから使用する API が存在しない。7.1 のベータ版で提供されたことは[報道](https://infoq.com/news/2026/11/typescript-7-1-beta)で確認し、公式の資料では未確認 |
+| [TypeScript のコンパイラ](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) | TypeScript と JavaScript の参照先と型 | 7.0 には外部のプログラムから使用する API が存在しない。[7.1 の安定版](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/)は API を提供するが、版をまたぐ互換を保証する公式の文書は見つかっていない |
 | [SCIP](https://github.com/scip-code/scip) | 言語ごとの索引器が出力する、宣言と参照の対応 | Vue と HTML の索引器の記載はない。改名で記号が変わるため、版をまたぐ同一性の根拠として単独では使用不可 |
 | [CodeQL](https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/) | 構文、参照先、型、データの流れ | PHP は対象外。非公開のリポジトリでの使用には[契約](https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli)が必要 |
 | [Semgrep](https://semgrep.dev/docs/supported-languages) | 構文の型に一致する箇所とデータの流れ | PHP と Ruby ではファイルをまたぐ解析が対象外。公式の規則の[利用条件](https://semgrep.dev/docs/licensing)は社内利用に限定 |
@@ -146,27 +146,38 @@ flowchart TD
 | Python | Pyright と、その派生である [scip-python](https://github.com/sourcegraph/scip-python) | 推論した型を一括で取得する安定した API の有無 |
 | Java | javac の [Trees API](https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/Trees.html) | 依存性の注入と設定による呼び出しの取得範囲 |
 | Ruby | [TypeProf](https://github.com/ruby/typeprof)。公式の説明では実験的な解析器 | 動的に定義されるメソッドと応答のキーの取得範囲 |
-| TypeScript、JavaScript、React | 外部向けの API を使用できる版の TypeScript のコンパイラ。確認した範囲では 6.0 が候補 | 新しい API の安定性 |
+| TypeScript、JavaScript、React | 外部向けの API を使用できる版の TypeScript のコンパイラ。候補は 6.0 と [7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/) | 7.1 の API の版をまたぐ互換の保証 |
 | PHP | [PHPStan の Scope API](https://phpstan.org/developing-extensions/scope) | 型の宣言がない関数をまたぐ取得範囲 |
-| Vue | Vue の言語ツールによるテンプレートの変換と、対応する版の TypeScript の解析器 | TypeScript 7 系への安定版の対応 |
+| Vue | Vue の言語ツールによるテンプレートの変換と、対応する版の TypeScript の解析器。安定版の 3 系は TypeScript 7 の上で[直接は動作せず](https://github.com/johnsoncodehk/typescript-native-bridge)、7.1 に対応する [4 系](https://github.com/vuejs/language-tools/pull/6170)は alpha 版 | 7.1 の API による `.vue` の中の型と元の位置の取得の可否 |
 
 HTML は構文解析器で要素と属性を取得し、埋め込まれたコードを該当する言語の解析に渡す。JavaScript の文字列に記載した HTML は文字列の構築を追跡して静的に決まる部分だけを HTML として解析し、決まらない部分は決まらない箇所として示す。
 
 画面の操作から API の入口までの対応付けでは、プロジェクト独自の共通の関数についても引数と戻り値を追跡して URL とメソッドを求め、関数の名前だけを根拠に HTTP の呼び出しと判定しない。求めた URL とメソッドは、接頭辞を合成した入口と照合する。接続先が決まらない箇所は、[決定済みの扱い](../../concept/3-internal-representation/source-extraction.md#静的解析で決まらない箇所)に従いエラーとする。
 
-### 基幹部分の言語の案
+### 基幹部分の言語
 
-次の表に、基幹部分の言語の候補を比較する。
+基幹部分の言語は Rust とする。次の表に、比較した言語の候補を示す。
 
 | 言語 | 根拠 | 課題 |
 |---|---|---|
 | Rust | メモリの保持期間の制御、tree-sitter・SCIP・oxc の利用 | 外部の解析器との接続。保守の負担は未測定 |
-| Go | 並行処理、SCIP の読み書きの部品 | 大量の情報を保持する場合のメモリの使用量は未測定 |
+| Go | 並行処理、SCIP の読み書きの部品 | 合成データの測定での、Rust より多い最大のメモリの使用量と長い読み込みの時間 |
 | Java、Scala | JVM での並列処理、Java のコンパイラと Joern の利用 | 起動時間と最大のメモリの使用量は未測定 |
 | TypeScript | TypeScript と Vue の解析ツールの利用 | 全言語を扱う基幹部分での利点は不明 |
 | Python | Python の解析ツールとの接続 | 大量の依存関係を処理する費用は未測定 |
 
-Rust を優先し、Go と比較する方針は決定済みである。Rust と Go を候補とした理由は、基幹部分が大量の参照関係を保持し、変更の影響を繰り返し探索すると想定したことである。公開されている速度の値は、[JavaScript と TypeScript の構文解析器の比較](https://oxc.rs/docs/guide/benchmarks)と[TypeScript のコンパイラの新旧の比較](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)である。基幹部分での Rust と Go の差を示す値は見つかっていない。外部の解析器の処理が時間の大部分を占める場合は、接続と保守の負担を基準に選び直す。
+Rust を優先して Go と比較した理由は、基幹部分が大量の参照関係を保持し、変更の影響を繰り返し探索すると想定したことである。公開されている速度の値は、[JavaScript と TypeScript の構文解析器の比較](https://oxc.rs/docs/guide/benchmarks)と[TypeScript のコンパイラの新旧の比較](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)であり、基幹部分の処理の差を示していない。
+
+そのため、約 99 万行のコードを想定した合成データを作成し、同じ処理を実装した Rust と Go のプログラムを Windows で測定した。次の表に、5 回の実測値の中央値を示す。どちらのプログラムも一つのスレッドで処理し、Go は標準の設定で使用した。
+
+| 測定項目 | Rust | Go |
+|---|---|---|
+| 解析結果の読み込み | 370 ms | 1,117 ms |
+| 参照関係の構築 | 186 ms | 120 ms |
+| 影響の探索 1 件 | 6.8 ms | 7.0 ms |
+| 最大のメモリの使用量 | 391 MB | 511 MB |
+
+参照関係の構築の時間は Go の方が短いが、読み込みの時間と最大のメモリの使用量は Rust の方が小さい。Rust に大きな不利は見つからなかったため、Rust を採用する。並列処理、差分の再利用、外部の解析器との受け渡し、Linux での動作は測定していない。外部の解析器の処理が時間の大部分を占める場合は、接続と保守の負担を基準に選び直す。
 
 ### 差分解析の案
 
@@ -192,7 +203,7 @@ Rust を優先し、Go と比較する方針は決定済みである。Rust と 
 - 解析器が入口や呼び出しの存在を検出できない場合は、[抽出の漏れ](#抽出の漏れ)を検出できない。対応する版、登録の方法、解析に失敗した範囲を記録し、既知の例で漏れを確認する必要がある。抽出した件数がゼロであることだけを根拠に、対象の機能が存在しないとは判定しない。
 - 依存パッケージを取得できない場合は、そのパッケージが登録する入口と型を取得できない。この場合は不足を診断に記録する。
 - 共通の型や経路の設定を変更した場合は、影響がコード全体に及ぶことがある。
-- 候補とした解析器と文法の利用条件は、すべては確認していない。
+- 候補とした解析器と文法の利用条件は、すべては確認していない。PHP の解析器の [Intelephense](https://www.npmjs.com/package/intelephense) は、用途を個人の利用者が編集用の道具と組み合わせる場合に限定している。[OpenRewrite](https://docs.openrewrite.org/licensing/openrewrite-licensing) は言語によって利用条件が異なり、Java の部分は Apache-2.0、JavaScript、TypeScript、Python、Ruby などの部分は Moderne Source Available License である。
 
 ### 試作の構成と限界
 
@@ -213,7 +224,6 @@ Rust を優先し、Go と比較する方針は決定済みである。Rust と 
 
 | 決定する事項 | 測定の方法 |
 |---|---|
-| 基幹部分の言語 | 同じ解析結果を入力とする Rust と Go の処理時間と最大のメモリの使用量の比較 |
 | 改善する処理の優先順位 | 小規模、10 万行、100 万行程度のコードでの、構文、型、値の追跡、統合、保存の時間の測定 |
 | tree-sitter を併用する範囲 | 言語の解析器だけを使用する場合と、tree-sitter で候補を限定する場合の比較 |
 | プロセスの間で一度に渡す情報の量 | 量ごとの変換時間と最大のメモリの使用量の測定 |
